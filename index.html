@@ -1,472 +1,530 @@
-<!DOCTYPE html>
-<html lang="fr" dir="ltr">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Quill &amp; Venture — Faculté des Lettres et des Langues | Annaba</title>
-  <style>
-    :root {
-      --dz-green: #006233;
-      --dz-green-dark: #004725;
-      --dz-green-soft: #e9f5ef;
-      --dz-red: #d21034;
-      --dz-red-soft: #fdecef;
-      --dz-white: #ffffff;
-      --surface: rgba(255, 255, 255, 0.94);
-      --surface-subtle: #f8fafc;
-      --ink: #0f172a;
-      --muted: #475569;
-      --border: #cbd5e1;
-      --bg-photo: none;
-    }
+  <script>
+  (function () {
+    // Renseignez ici vos liens d'images si vous souhaitez afficher vos propres photos :
+    // Exemple : const BG_IMAGE_URL = "https://.../arriere-plan.jpg";
+    // Exemple : const FACULTY_IMAGE_URL = "https://.../faculte-annaba.jpg";
+    const BG_IMAGE_URL = "";
+    const FACULTY_IMAGE_URL = "";
 
-    * { box-sizing: border-box; }
-
-    html, body {
-      margin: 0;
-      padding: 0;
-      min-height: 100%;
-      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-      color: var(--ink);
-      background-color: #f4f7f5;
-      background-image:
-        linear-gradient(135deg, rgba(255, 255, 255, 0.92) 0%, rgba(233, 245, 239, 0.88) 55%, rgba(253, 236, 239, 0.85) 100%),
-        var(--bg-photo);
-      background-size: cover;
-      background-position: center;
-      background-attachment: fixed;
-    }
-
-    /* Bande tricolore discrète tout en haut */
-    .dz-ribbon {
-      height: 5px;
-      width: 100%;
-      background: linear-gradient(90deg, var(--dz-green) 0% 34%, var(--dz-white) 34% 66%, var(--dz-red) 66% 100%);
-      border-bottom: 1px solid rgba(15, 23, 42, 0.08);
-    }
-
-    /* Barre supérieure collante : Langues + Mentor IA + Drapeau */
-    .qv-top-bar {
-      position: sticky;
-      top: 0;
-      z-index: 999;
-      background: rgba(255, 255, 255, 0.96);
-      backdrop-filter: blur(8px);
-      border-bottom: 2px solid var(--dz-green);
-      box-shadow: 0 4px 18px rgba(0, 71, 37, 0.08);
-    }
-
-    .qv-top-inner {
-      max-width: 1180px;
-      margin: 0 auto;
-      padding: 10px 16px;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-    }
-
-    .qv-brand-badge {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .dz-flag {
-      width: 34px;
-      height: 22px;
-      border-radius: 3px;
-      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.22);
-      flex-shrink: 0;
-      border: 1px solid rgba(15, 23, 42, 0.14);
-    }
-
-    .qv-brand-text {
-      display: flex;
-      flex-direction: column;
-      line-height: 1.2;
-    }
-
-    .qv-brand-title {
-      font-weight: 800;
-      font-size: 0.98rem;
-      color: var(--dz-green-dark);
-    }
-
-    .qv-brand-sub {
-      font-size: 0.78rem;
-      color: var(--muted);
-      font-weight: 600;
-    }
-
-    .qv-controls-right {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .qv-lang-switch,
-    .qv-mentor-actions,
-    .qv-mentor-footer,
-    .qv-chips {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .qv-lang-btn {
-      border: 1px solid var(--border);
-      background: var(--dz-white);
-      color: var(--ink);
-      padding: 6px 11px;
-      border-radius: 6px;
-      font-weight: 700;
-      font-size: 0.82rem;
-      cursor: pointer;
-      transition: all 0.15s ease;
-    }
-
-    .qv-lang-btn:hover {
-      border-color: var(--dz-green);
-      background: var(--dz-green-soft);
-    }
-
-    .qv-lang-btn.active {
-      background: var(--dz-green);
-      color: var(--dz-white);
-      border-color: var(--dz-green);
-    }
-
-    .qv-btn {
-      border-radius: 7px;
-      padding: 8px 14px;
-      font-size: 0.88rem;
-      font-weight: 700;
-      cursor: pointer;
-      text-decoration: none;
-      border: 1px solid transparent;
-      transition: all 0.15s ease;
-    }
-
-    .qv-btn-primary {
-      background: var(--dz-green);
-      color: var(--dz-white);
-    }
-
-    .qv-btn-primary:hover {
-      background: var(--dz-green-dark);
-    }
-
-    .qv-btn-accent {
-      background: var(--dz-red);
-      color: var(--dz-white);
-    }
-
-    .qv-btn-accent:hover {
-      filter: brightness(0.92);
-    }
-
-    .qv-btn-secondary {
-      background: #e2e8f0;
-      color: var(--ink);
-    }
-
-    .qv-btn:disabled {
-      opacity: 0.45;
-      cursor: not-allowed;
-    }
-
-    /* Panneau Mentor IA en haut */
-    .qv-mentor-panel {
-      max-width: 1180px;
-      margin: 0 auto 14px;
-      padding: 18px;
-      border: 1px solid rgba(0, 98, 51, 0.25);
-      border-top: 4px solid var(--dz-red);
-      border-radius: 12px;
-      background: var(--dz-white);
-      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.08);
-    }
-
-    .qv-mentor-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 12px;
-      margin-bottom: 12px;
-    }
-
-    .qv-mentor-title {
-      margin: 0 0 4px;
-      font-size: 1.1rem;
-      color: var(--dz-green-dark);
-    }
-
-    .qv-mentor-subtitle {
-      margin: 0;
-      font-size: 0.9rem;
-      color: var(--muted);
-    }
-
-    .qv-close-btn {
-      background: var(--surface-subtle);
-      border: 1px solid var(--border);
-      border-radius: 6px;
-      font-size: 1rem;
-      cursor: pointer;
-      padding: 4px 10px;
-      color: var(--ink);
-    }
-
-    .qv-chip {
-      border: 1px solid #bbf7d0;
-      background: var(--dz-green-soft);
-      color: var(--dz-green-dark);
-      border-radius: 999px;
-      padding: 5px 11px;
-      font-size: 0.78rem;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    .qv-chip:hover {
-      background: #d1fae5;
-    }
-
-    .qv-mentor-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 12px;
-      margin: 12px 0;
-    }
-
-    .qv-field {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      font-size: 0.86rem;
-      font-weight: 700;
-    }
-
-    .qv-field-full {
-      grid-column: 1 / -1;
-    }
-
-    .qv-field input,
-    .qv-field select,
-    .qv-field textarea {
-      padding: 9px 11px;
-      border: 1px solid var(--border);
-      border-radius: 7px;
-      background: var(--dz-white);
-      font-family: inherit;
-      font-size: 0.9rem;
-      font-weight: 400;
-      color: var(--ink);
-    }
-
-    .qv-field input:focus,
-    .qv-field select:focus,
-    .qv-field textarea:focus {
-      outline: 2px solid rgba(0, 98, 51, 0.25);
-      border-color: var(--dz-green);
-    }
-
-    .qv-output-box {
-      margin-top: 14px;
-      padding: 14px;
-      background: var(--surface-subtle);
-      border: 1px solid var(--border);
-      border-left: 4px solid var(--dz-green);
-      border-radius: 8px;
-      white-space: pre-wrap;
-      font-size: 0.88rem;
-      line-height: 1.5;
-    }
-
-    [dir="rtl"] .qv-output-box {
-      border-left: 1px solid var(--border);
-      border-right: 4px solid var(--dz-green);
-    }
-
-    .qv-status {
-      font-size: 0.85rem;
-      color: var(--dz-green-dark);
-      font-weight: 700;
-    }
-
-    /* Contenu principal de l'espace numérique */
-    .qv-main {
-      max-width: 1180px;
-      margin: 22px auto 40px;
-      padding: 0 16px;
-    }
-
-    .qv-hero {
-      background: var(--surface);
-      border: 1px solid rgba(0, 98, 51, 0.18);
-      border-radius: 16px;
-      padding: 24px;
-      display: grid;
-      grid-template-columns: 1.25fr 0.95fr;
-      gap: 22px;
-      align-items: center;
-      box-shadow: 0 12px 30px rgba(15, 23, 42, 0.06);
-    }
-
-    @media (max-width: 860px) {
-      .qv-hero {
-        grid-template-columns: 1fr;
+    function setupVisuals() {
+      if (BG_IMAGE_URL) {
+        document.documentElement.style.setProperty("--bg-photo", `url("${BG_IMAGE_URL}")`);
+      }
+      const facultyImg = document.getElementById("qv-faculty-img");
+      if (facultyImg) {
+        facultyImg.src = FACULTY_IMAGE_URL || createFacultyFallbackSvg();
       }
     }
 
-    .qv-tag {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      background: var(--dz-red-soft);
-      color: var(--dz-red);
-      border: 1px solid rgba(210, 16, 52, 0.22);
-      padding: 5px 12px;
-      border-radius: 999px;
-      font-size: 0.8rem;
-      font-weight: 700;
-      margin-bottom: 10px;
+    function createFacultyFallbackSvg() {
+      const svg = `
+        <svg xmlns="http://www.w3.org/2000/svg" width="800" height="420" viewBox="0 0 800 420">
+          <defs>
+            <linearGradient id="sky" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#006233"/>
+              <stop offset="55%" stop-color="#14532d"/>
+              <stop offset="100%" stop-color="#7f1d1d"/>
+            </linearGradient>
+          </defs>
+          <rect width="800" height="420" fill="url(#sky)"/>
+          <rect x="60" y="135" width="680" height="225" rx="12" fill="#ffffff" fill-opacity="0.94"/>
+          <rect x="60" y="135" width="680" height="14" rx="4" fill="#d21034"/>
+          <path d="M120 360V215h60v145M230 360V215h60v145M510 360V215h60v145M620 360V215h60v145" fill="#006233" fill-opacity="0.16"/>
+          <rect x="335" y="210" width="130" height="150" rx="6" fill="#006233"/>
+          <text x="400" y="185" text-anchor="middle" font-family="system-ui, sans-serif" font-size="22" font-weight="700" fill="#004725">
+            FACULTÉ DES LETTRES ET DES LANGUES — ANNABA
+          </text>
+          <text x="400" y="392" text-anchor="middle" font-family="system-ui, sans-serif" font-size="16" font-weight="600" fill="#ffffff">
+            Université Badji Mokhtar • Pôle Langues, Littérature, Culture &amp; Arts
+          </text>
+        </svg>`;
+      return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg.trim());
     }
 
-    .qv-hero h1 {
-      margin: 0 0 10px;
-      font-size: 1.65rem;
-      color: var(--dz-green-dark);
-      line-height: 1.25;
+    const I18N = {
+      fr: {
+        htmlLang: "fr",
+        dir: "ltr",
+        brand_title: "Quill & Venture — Annaba",
+        brand_sub: "Faculté des Lettres et des Langues • Arrêté 1275",
+        mentor_btn: "Mentor IA",
+        mentor_title: "Mentor IA Entrepreneurial — Lettres, Langues, Culture & Arts",
+        mentor_subtitle: "Idée de startup, faisabilité, rentabilité, risques et perspectives (Arrêté 1275) — en arabe, français, anglais ou italien.",
+        preset_idea: "💡 Trouver une idée",
+        preset_feasibility: "🧭 Faisabilité & 1275",
+        preset_profitability: "📈 Modèle & rentabilité",
+        preset_risks: "⚠️ Risques & avenir",
+        label_domain: "Domaine (Langues, Littérature, Culture, Art, Théâtre)",
+        dom_langues: "Langues, traduction & didactique",
+        dom_litterature: "Littérature, édition & narration numérique",
+        dom_culture: "Culture, patrimoine & tourisme culturel",
+        dom_art_theatre: "Art, théâtre, scène & création",
+        label_focus: "Axe d'étude prioritaire",
+        focus_all: "Vision complète (Idée, Faisabilité, Rentabilité, Risques, Avenir)",
+        focus_idea: "Recherche et maturation d'idée de startup",
+        focus_feasibility: "Faisabilité académique & terrain (Arrêté 1275)",
+        focus_profitability: "Rentabilité, valeur et débouchés",
+        focus_risks: "Risques, limites et intérêts futurs",
+        label_project: "Votre projet, question ou profil (étudiant / enseignant)",
+        placeholder_project: "Ex. : atelier d'écriture théâtrale bilingue, plateforme de révision linguistique ou circuit culturel à Annaba...",
+        btn_analyze: "Analyser avec le Mentor IA",
+        btn_copy: "Copier l'analyse / le brief",
+        copied: "Analyse copiée dans le presse-papiers.",
+        hero_tag: "Dispositif Startup Universitaire • Arrêté 1275",
+        hero_title: "Espace Entrepreneurial — Faculté des Lettres et des Langues (Annaba)",
+        hero_desc: "Accompagnement multilingue (arabe, français, anglais, italien) pour transformer vos compétences en langues, littérature, culture, arts et théâtre en projets innovants, viables et ancrés dans votre territoire.",
+        hero_cta: "Lancer le Mentor IA",
+        faculty_label: "Faculté des Lettres et des Langues — Université d'Annaba",
+        card1_title: "1. Idée & Faisabilité (Arrêté 1275)",
+        card1_desc: "Évaluez la pertinence académique et pratique d'un projet lié aux langues, à la traduction, aux médias culturels ou à la pédagogie numérique.",
+        card2_title: "2. Rentabilité & Risques",
+        card2_desc: "Identifiez les sources de revenus réalistes, les coûts de démarrage, les freins d'adoption et les leviers de pérennisation.",
+        card3_title: "3. Culture, Théâtre & Avenir",
+        card3_desc: "Projetez l'impact futur de votre initiative : création théâtrale, valorisation du patrimoine, industries créatives et partenariats.",
+        presets: {
+          idea: "Je cherche une idée de startup innovante liée à mon parcours à la Faculté des Lettres et des Langues (Arrêté 1275).",
+          feasibility: "Je veux évaluer la faisabilité académique, technique et terrain de mon projet dans le cadre de l'Arrêté 1275.",
+          profitability: "Comment structurer la rentabilité et le modèle économique de mon projet culturel, linguistique ou artistique ?",
+          risks: "Quels sont les principaux risques et les perspectives d'avenir (3 à 5 ans) de ce projet ?"
+        },
+        domains: {
+          langues: {
+            label: "Langues, traduction & didactique",
+            ideas: "atelier d'entraînement oral/écrit multilingue, micro-modules de terminologie spécialisée, parcours d'accompagnement linguistique pour étudiants/professionnels.",
+            market: "étudiants universitaires, centres de formation, professionnels et créateurs multilingues."
+          },
+          litterature: {
+            label: "Littérature, édition & narration numérique",
+            ideas: "collection de nouvelles/récits courts illustrés, fictions audio/podcasts littéraires, clubs de lecture et ateliers d'écriture créative.",
+            market: "lecteurs jeunes, écoles, bibliothèques, festivals culturels et plateformes numériques."
+          },
+          culture: {
+            label: "Culture, patrimoine & tourisme culturel",
+            ideas: "parcours commentés autour du patrimoine d'Annaba et de l'Est algérien, médiation culturelle multilingue, coffrets ou guides culturels.",
+            market: "visiteurs, associations culturelles, établissements éducatifs et acteurs touristiques locaux."
+          },
+          art_theatre: {
+            label: "Art, théâtre, scène & création",
+            ideas: "troupe/collectif de théâtre universitaire ou citoyen, spectacles bilingues/multilingues, ateliers d'expression scénique et dramaturgie.",
+            market: "scènes culturelles, maisons de la culture, festivals, écoles et entreprises (communication/cohésion)."
+          }
+        },
+        buildAnalysis: function (domainKey, focusKey, userText, dom) {
+          const subject = userText || dom.ideas;
+          return [
+            `MENTOR ENTREPRENEURIAL — FACULTÉ DES LETTRES ET DES LANGUES (ANNABA)`,
+            `Domaine : ${dom.label} | Axe : ${focusKey.toUpperCase()}`,
+            `------------------------------------------------------------`,
+            `1. IDÉE & POSITIONNEMENT`,
+            `• Piste à explorer : ${subject}`,
+            `• Cibles prioritaires : ${dom.market}`,
+            `• Avantage lettres & langues : maîtrise fine du sens, de la narration, de la médiation interculturelle et de la qualité rédactionnelle.`,
+            ``,
+            `2. FAISABILITÉ & ARRÊTÉ 1275`,
+            `• Valider un prototype léger (MVP) avant d'investir lourdement : un pilote testé avec un groupe témoin (étudiants, lecteurs, spectateurs).`,
+            `• Structurer le mémoire/projet selon les exigences du dispositif startup universitaire / Arrêté 1275 avec un encadrement pédagogique et entrepreneurial clair.`,
+            ``,
+            `3. RENTABILITÉ & MODÈLE ÉCONOMIQUE`,
+            `• Combiner offres accessibles (ateliers, abonnements, éditions limitées, prestations sur mesure) plutôt qu'une source unique.`,
+            `• Surveiller dès le départ le coût d'acquisition des utilisateurs et le temps passé par prestation/session.`,
+            ``,
+            `4. RISQUES & INTÉRÊTS FUTURS`,
+            `• Risques principaux : saisonnalité, dépendance à un seul canal de diffusion, sous-estimation du temps de production et de coordination d'équipe.`,
+            `• Intérêts futurs : montée en compétences transversales, réputation culturelle locale, partenariats institutionnels et évolutivité vers de nouveaux formats ou langues.`
+          ].join("\n");
+        }
+      },
+
+      ar: {
+        htmlLang: "ar",
+        dir: "rtl",
+        brand_title: "Quill & Venture — عنابة",
+        brand_sub: "كلية الآداب واللغات • القرار الوزاري 1275",
+        mentor_btn: "الموجّه الذكي (AI)",
+        mentor_title: "الموجّه الذكي لريادة الأعمال — الآداب، اللغات، الثقافة والفنون",
+        mentor_subtitle: "أفكار مشاريع ناشئة، دراسة الجدوى، الربحية، المخاطر والآفاق المستقبلية (القرار 1275) بالعربية والفرنسية والإنجليزية والإيطالية.",
+        preset_idea: "💡 إيجاد فكرة مشروع",
+        preset_feasibility: "🧭 الجدوى والقرار 1275",
+        preset_profitability: "📈 الربحية والنموذج",
+        preset_risks: "⚠️ المخاطر والمستقبل",
+        label_domain: "المجال (اللغات، الأدب، الثقافة، الفن، المسرح)",
+        dom_langues: "اللغات، الترجمة والتعليمية",
+        dom_litterature: "الأدب، النشر والسرد الرقمي",
+        dom_culture: "الثقافة، التراث والسياحة الثقافية",
+        dom_art_theatre: "الفن، المسرح، الركح والإبداع",
+        label_focus: "محور الدراسة الأساسي",
+        focus_all: "رؤية شاملة (الفكرة، الجدوى، الربحية، المخاطر، المستقبل)",
+        focus_idea: "البحث عن فكرة مشروع ناشئ وتطويرها",
+        focus_feasibility: "الجدوى الأكاديمية والميدانية (القرار 1275)",
+        focus_profitability: "الربحية، القيمة والمنافذ",
+        focus_risks: "المخاطر والآفاق المستقبلية",
+        label_project: "مشروعك أو سؤالك أو صفتك (طالب / أستاذ)",
+        placeholder_project: "مثال: ورشة كتابة مسرحية ثنائية اللغة، منصة دعم لغوي، أو مسار ثقافي في عنابة...",
+        btn_analyze: "تحليل مع الموجّه الذكي",
+        btn_copy: "نسخ التحليل / الملخص",
+        copied: "تم نسخ التحليل.",
+        hero_tag: "آلية المؤسسة الناشئة الجامعية • القرار 1275",
+        hero_title: "الفضاء المقاولاتي — كلية الآداب واللغات (عنابة)",
+        hero_desc: "مرافقة متعددة اللغات (العربية، الفرنسية، الإنجليزية، الإيطالية) لتحويل كفاءاتكم في اللغات والأدب والثقافة والفنون والمسرح إلى مشاريع مبتكرة وقابلة للتجسيد.",
+        hero_cta: "تشغيل الموجّه الذكي",
+        faculty_label: "كلية الآداب واللغات — جامعة باجي مختار عنابة",
+        card1_title: "1. الفكرة والجدوى (القرار 1275)",
+        card1_desc: "قيّم الوجاهة العلمية والميدانية لمشروع مرتبط باللغات أو الترجمة أو الإعلام الثقافي أو التعليم الرقمي.",
+        card2_title: "2. الربحية والمخاطر",
+        card2_desc: "حدّد مصادر الدخل الواقعية، تكاليف الانطلاق، عقبات الانتشار وسبل الاستمرارية.",
+        card3_title: "3. الثقافة والمسرح والمستقبل",
+        card3_desc: "استشرف الأثر المستقبلي لمبادرتك: العمل المسرحي، تثمين التراث، الصناعات الإبداعية والشراكات.",
+        presets: {
+          idea: "أبحث عن فكرة مشروع ناشئ مبتكر مرتبط بتخصصي في كلية الآداب واللغات (القرار 1275).",
+          feasibility: "أريد دراسة الجدوى الأكاديمية والتقنية والميدانية لمشروعي ضمن إطار القرار 1275.",
+          profitability: "كيف أبني نموذج الربحية والقيمة لمشروعي الثقافي أو اللغوي أو الفني؟",
+          risks: "ما هي أبرز المخاطر والآفاق المستقبلية (على مدى 3 إلى 5 سنوات) لهذا المشروع؟"
+        },
+        domains: {
+          langues: {
+            label: "اللغات، الترجمة والتعليمية",
+            ideas: "ورشات ممارسة لغوية تطبيقية، وحدات مصغّرة للمصطلحات التخصصية، ومرافقة لغوية موجهة للطلبة والمهنيين.",
+            market: "الطلبة الجامعيون، مراكز التكوين، المهنيون وصناع المحتوى متعدد اللغات."
+          },
+          litterature: {
+            label: "الأدب، النشر والسرد الرقمي",
+            ideas: "سلاسل قصصية أو نصوص مصورة، بودكاست وحكايات مسموعة، نوادٍ للقراءة وورشات الكتابة الإبداعية.",
+            market: "القراء الشباب، المدارس، المكتبات، المهرجانات الثقافية والمنصات الرقمية."
+          },
+          culture: {
+            label: "الثقافة، التراث والسياحة الثقافية",
+            ideas: "جولات تعريفية بتراث عنابة والشرق الجزائري، وساطة ثقافية متعددة اللغات، وأدلة أو منتجات ثقافية.",
+            market: "الزوار، الجمعيات الثقافية، المؤسسات التربوية والفاعلون المحليون."
+          },
+          art_theatre: {
+            label: "الفن، المسرح، الركح والإبداع",
+            ideas: "فرقة أو ورشة مسرحية جامعية/مجتمعية، عروض بلغات متعددة، وورشات الأداء الركحي والدراماتورجيا.",
+            market: "دور الثقافة، المهرجانات، المؤسسات التعليمية والهيئات."
+          }
+        },
+        buildAnalysis: function (domainKey, focusKey, userText, dom) {
+          const subject = userText || dom.ideas;
+          return [
+            `الموجّه المقاولاتي — كلية الآداب واللغات (عنابة)`,
+            `المجال: ${dom.label} | المحور: ${focusKey}`,
+            `------------------------------------------------------------`,
+            `1. الفكرة والتموقع`,
+            `• مقترح الانطلاق: ${subject}`,
+            `• الفئات المستهدفة: ${dom.market}`,
+            `• ميزة الآداب واللغات: دقة المعنى، قوة السرد، الوساطة بين الثقافات وجودة التحرير.`,
+            ``,
+            `2. الجدوى والقرار 1275`,
+            `• ابدأ بنموذج أولي بسيط (MVP) واختبره مع عينة حقيقية قبل التوسع.`,
+            `• نسّق المشروع مع متطلبات مذكرة/مشروع المؤسسة الناشئة وفق القرار 1275 بإشراف بيداغوجي ومقاولاتي واضح.`,
+            ``,
+            `3. الربحية والنموذج الاقتصادي`,
+            `• نوّع مصادر القيمة (ورشات، اشتراكات، إصدارات محدودة، خدمات مخصصة) بدل الاعتماد على مصدر واحد.`,
+            `• راقب تكلفة الوصول إلى المستفيد والوقت المستغرق في كل خدمة.`,
+            ``,
+            `4. المخاطر والآفاق المستقبلية`,
+            `• أبرز المخاطر: الموسمية، الاعتماد على قناة واحدة، أو عدم تقدير الوقت الفعلي للإنتاج والتنسيق.`,
+            `• الآفاق المستقبلية: اكتساب مهارات متقاطعة، بناء سمعة ثقافية محلية، وعقد شراكات قابلة للتوسع.`
+          ].join("\n");
+        }
+      },
+
+      en: {
+        htmlLang: "en",
+        dir: "ltr",
+        brand_title: "Quill & Venture — Annaba",
+        brand_sub: "Faculty of Letters and Languages • Decree 1275",
+        mentor_btn: "AI Mentor",
+        mentor_title: "Entrepreneurial AI Mentor — Letters, Languages, Culture & Arts",
+        mentor_subtitle: "Startup ideas, feasibility, profitability, risks & future outlook (Decree 1275) in Arabic, French, English, or Italian.",
+        preset_idea: "💡 Find a startup idea",
+        preset_feasibility: "🧭 Feasibility & 1275",
+        preset_profitability: "📈 Model & profitability",
+        preset_risks: "⚠️ Risks & future value",
+        label_domain: "Domain (Languages, Literature, Culture, Art, Theatre)",
+        dom_langues: "Languages, translation & language teaching",
+        dom_litterature: "Literature, publishing & digital storytelling",
+        dom_culture: "Culture, heritage & cultural tourism",
+        dom_art_theatre: "Art, theatre, stage & creative performance",
+        label_focus: "Priority analysis focus",
+        focus_all: "Full overview (Idea, Feasibility, Profitability, Risks, Future)",
+        focus_idea: "Startup idea discovery & shaping",
+        focus_feasibility: "Academic & field feasibility (Decree 1275)",
+        focus_profitability: "Profitability, value & market traction",
+        focus_risks: "Risks, constraints & future potential",
+        label_project: "Your project, question, or role (student / faculty)",
+        placeholder_project: "e.g., bilingual theatre lab, language practice micro-platform, or Annaba cultural tour...",
+        btn_analyze: "Analyze with AI Mentor",
+        btn_copy: "Copy Analysis / Brief",
+        copied: "Analysis copied to clipboard.",
+        hero_tag: "University Startup Track • Ministerial Decree 1275",
+        hero_title: "Entrepreneurial Hub — Faculty of Letters and Languages (Annaba)",
+        hero_desc: "Multilingual guidance (Arabic, French, English, Italian) to turn humanities, languages, literature, cultural heritage, arts, and theatre into viable ventures.",
+        hero_cta: "Open AI Mentor",
+        faculty_label: "Faculty of Letters and Languages — Badji Mokhtar University, Annaba",
+        card1_title: "1. Idea & Feasibility (Decree 1275)",
+        card1_desc: "Assess academic alignment and real-world feasibility for ventures in languages, translation, cultural media, or digital pedagogy.",
+        card2_title: "2. Profitability & Risks",
+        card2_desc: "Map realistic revenue streams, startup costs, adoption hurdles, and long-term sustainability levers.",
+        card3_title: "3. Culture, Theatre & Future",
+        card3_desc: "Project long-term impact across theatre, heritage valorization, creative industries, and institutional partnerships.",
+        presets: {
+          idea: "I am looking for an innovative startup idea connected to the Faculty of Letters and Languages (Decree 1275).",
+          feasibility: "I want to evaluate the academic, technical, and field feasibility of my project under Decree 1275.",
+          profitability: "How should I structure profitability and the value model for my cultural, language, or artistic project?",
+          risks: "What are the main risks and 3-to-5-year future opportunities for this project?"
+        },
+        domains: {
+          langues: {
+            label: "Languages, translation & language teaching",
+            ideas: "applied speaking/writing practice labs, domain-specific terminology micro-modules, targeted language coaching.",
+            market: "university students, training centers, professionals, and multilingual creators."
+          },
+          litterature: {
+            label: "Literature, publishing & digital storytelling",
+            ideas: "illustrated short-fiction series, audio stories/podcasts, reading clubs, and creative writing workshops.",
+            market: "young readers, schools, libraries, cultural festivals, and digital channels."
+          },
+          culture: {
+            label: "Culture, heritage & cultural tourism",
+            ideas: "guided heritage routes around Annaba and Eastern Algeria, multilingual cultural mediation, curated guides.",
+            market: "visitors, cultural associations, schools, and local tourism stakeholders."
+          },
+          art_theatre: {
+            label: "Art, theatre, stage & creative performance",
+            ideas: "university or community theatre ensemble, bilingual/multilingual plays, stagecraft and dramaturgy workshops.",
+            market: "cultural venues, festivals, schools, and organizations."
+          }
+        },
+        buildAnalysis: function (domainKey, focusKey, userText, dom) {
+          const subject = userText || dom.ideas;
+          return [
+            `ENTREPRENEURIAL MENTOR — FACULTY OF LETTERS AND LANGUAGES (ANNABA)`,
+            `Domain: ${dom.label} | Focus: ${focusKey.toUpperCase()}`,
+            `------------------------------------------------------------`,
+            `1. IDEA & POSITIONING`,
+            `• Starting concept: ${subject}`,
+            `• Target audience: ${dom.market}`,
+            `• Humanities edge: nuance, storytelling, intercultural mediation, and strong editorial craft.`,
+            ``,
+            `2. FEASIBILITY & DECREE 1275`,
+            `• Test a lean MVP with real users first to validate demand before scaling.`,
+            `• Align deliverables with the university startup track (Decree 1275) with clear academic and venture supervision.`,
+            ``,
+            `3. PROFITABILITY & VALUE MODEL`,
+            `• Combine accessible offerings (workshops, subscriptions, limited editions, tailored services) rather than relying on one stream.`,
+            `• Track acquisition effort and delivery time per session or unit.`,
+            ``,
+            `4. RISKS & FUTURE OUTLOOK`,
+            `• Key risks: seasonality, single-channel reliance, or underestimating production and team coordination time.`,
+            `• Future value: cross-disciplinary skills, local cultural reputation, institutional partnerships, and expansion into new formats or languages.`
+          ].join("\n");
+        }
+      },
+
+      it: {
+        htmlLang: "it",
+        dir: "ltr",
+        brand_title: "Quill & Venture — Annaba",
+        brand_sub: "Facoltà di Lettere e Lingue • Decreto 1275",
+        mentor_btn: "Mentor IA",
+        mentor_title: "Mentor IA Imprenditoriale — Lettere, Lingue, Cultura e Arti",
+        mentor_subtitle: "Idee di startup, fattibilità, redditività, rischi e prospettive (Decreto 1275) in arabo, francese, inglese e italiano.",
+        preset_idea: "💡 Trovare un'idea",
+        preset_feasibility: "🧭 Fattibilità e 1275",
+        preset_profitability: "📈 Modello e redditività",
+        preset_risks: "⚠️ Rischi e futuro",
+        label_domain: "Ambito (Lingue, Letteratura, Cultura, Arte, Teatro)",
+        dom_langues: "Lingue, traduzione e didattica",
+        dom_litterature: "Letteratura, editoria e narrazione digitale",
+        dom_culture: "Cultura, patrimonio e turismo culturale",
+        dom_art_theatre: "Arte, teatro, scena e creazione",
+        label_focus: "Asse di analisi prioritario",
+        focus_all: "Quadro completo (Idea, Fattibilità, Redditività, Rischi, Futuro)",
+        focus_idea: "Ricerca e sviluppo di un'idea di startup",
+        focus_feasibility: "Fattibilità accademica e sul campo (Decreto 1275)",
+        focus_profitability: "Redditività, valore e sbocchi",
+        focus_risks: "Rischi, limiti e prospettive future",
+        label_project: "Il tuo progetto, domanda o ruolo (studente / docente)",
+        placeholder_project: "Es.: laboratorio teatrale bilingue, percorso linguistico o itinerario culturale ad Annaba...",
+        btn_analyze: "Analizza con il Mentor IA",
+        btn_copy: "Copia analisi / brief",
+        copied: "Analisi copiata negli appunti.",
+        hero_tag: "Percorso Startup Universitario • Decreto 1275",
+        hero_title: "Spazio Imprenditoriale — Facoltà di Lettere e Lingue (Annaba)",
+        hero_desc: "Guida multilingue (arabo, francese, inglese, italiano) per trasformare competenze in lingue, letteratura, cultura, arti e teatro in progetti concreti.",
+        hero_cta: "Avvia il Mentor IA",
+        faculty_label: "Facoltà di Lettere e Lingue — Università di Annaba",
+        card1_title: "1. Idea e Fattibilità (Decreto 1275)",
+        card1_desc: "Valuta coerenza accademica e fattibilità concreta per progetti legati a lingue, traduzione, media culturali o didattica.",
+        card2_title: "2. Redditività e Rischi",
+        card2_desc: "Individua fonti di ricavo realistiche, costi iniziali, ostacoli di adozione e leve di sostenibilità.",
+        card3_title: "3. Cultura, Teatro e Futuro",
+        card3_desc: "Progetta l'impatto futuro: teatro, valorizzazione del patrimonio, industrie creative e collaborazioni.",
+        presets: {
+          idea: "Cerco un'idea di startup innovativa legata alla Facoltà di Lettere e Lingue (Decreto 1275).",
+          feasibility: "Voglio valutare la fattibilità accademica, tecnica e sul campo del mio progetto nel quadro del Decreto 1275.",
+          profitability: "Come strutturare redditività e modello di valore per il mio progetto culturale, linguistico o artistico?",
+          risks: "Quali sono i rischi principali e le prospettive future (3-5 anni) di questo progetto?"
+        },
+        domains: {
+          langues: {
+            label: "Lingue, traduzione e didattica",
+            ideas: "laboratori pratici di lingua, micro-moduli terminologici, affiancamento linguistico mirato.",
+            market: "studenti universitari, centri di formazione, professionisti e creatori multilingue."
+          },
+          litterature: {
+            label: "Letteratura, editoria e narrazione digitale",
+            ideas: "raccolte di racconti illustrati, audio-storie/podcast, gruppi di lettura e laboratori di scrittura creativa.",
+            market: "giovani lettori, scuole, biblioteche, rassegne culturali e canali digitali."
+          },
+          culture: {
+            label: "Cultura, patrimonio e turismo culturale",
+            ideas: "itinerari sul patrimonio di Annaba e dell'Est algerino, mediazione culturale multilingue, guide dedicate.",
+            market: "visitatori, associazioni culturali, scuole e operatori locali."
+          },
+          art_theatre: {
+            label: "Arte, teatro, scena e creazione",
+            ideas: "compagnia teatrale universitaria o territoriale, spettacoli bilingue/multilingue, laboratori scenici e drammaturgia.",
+            market: "spazi culturali, festival, scuole e organizzazioni."
+          }
+        },
+        buildAnalysis: function (domainKey, focusKey, userText, dom) {
+          const subject = userText || dom.ideas;
+          return [
+            `MENTOR IMPRENDITORIALE — FACOLTÀ DI LETTERE E LINGUE (ANNABA)`,
+            `Ambito: ${dom.label} | Asse: ${focusKey.toUpperCase()}`,
+            `------------------------------------------------------------`,
+            `1. IDEA E POSIZIONAMENTO`,
+            `• Idea di partenza: ${subject}`,
+            `• Pubblico di riferimento: ${dom.market}`,
+            `• Valore umanistico: cura del significato, narrazione, mediazione interculturale e qualità testuale.`,
+            ``,
+            `2. FATTIBILITÀ E DECRETO 1275`,
+            `• Testa un prototipo essenziale (MVP) con utenti reali prima di ampliare l'investimento.`,
+            `• Allinea il percorso ai requisiti del progetto startup universitario (Decreto 1275) con tutoraggio adeguato.`,
+            ``,
+            `3. REDDITIVITÀ E MODELLO DI VALORE`,
+            `• Combina proposte accessibili (laboratori, abbonamenti, edizioni mirate, servizi su misura) senza dipendere da un'unica fonte.`,
+            `• Monitora costi di acquisizione e tempo dedicato per singola attività.`,
+            ``,
+            `4. RISCHI E PROSPETTIVE FUTURE`,
+            `• Rischi principali: stagionalità, dipendenza da un solo canale o sottostima dei tempi di produzione e coordinamento.`,
+            `• Prospettive future: competenze trasversali, autorevolezza culturale sul territorio, partnership e crescita verso nuovi formati o lingue.`
+          ].join("\n");
+        }
+      }
+    };
+
+    let currentLang = "fr";
+
+    function applyLanguage(lang) {
+      const dict = I18N[lang] || I18N.fr;
+      currentLang = lang;
+
+      document.documentElement.lang = dict.htmlLang;
+      document.documentElement.dir = dict.dir;
+
+      document.querySelectorAll("[data-i18n]").forEach((el) => {
+        const key = el.getAttribute("data-i18n");
+        if (dict[key]) el.textContent = dict[key];
+      });
+
+      const textarea = document.getElementById("qv-project");
+      if (textarea) textarea.placeholder = dict.placeholder_project;
+
+      document.querySelectorAll(".qv-lang-btn").forEach((btn) => {
+        btn.classList.toggle("active", btn.getAttribute("data-lang") === lang);
+      });
+
+      const statusEl = document.getElementById("qv-status");
+      if (statusEl) statusEl.textContent = "";
     }
 
-    .qv-hero p {
-      margin: 0 0 14px;
-      color: var(--muted);
-      line-height: 1.55;
-      font-size: 0.96rem;
+    document.querySelectorAll(".qv-lang-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        applyLanguage(btn.getAttribute("data-lang"));
+      });
+    });
+
+    const panel = document.getElementById("qv-mentor-panel");
+    const toggleBtn = document.getElementById("qv-toggle-mentor");
+    const heroCtaBtn = document.getElementById("qv-open-from-hero");
+    const closeBtn = document.getElementById("qv-close-mentor");
+    const analyzeBtn = document.getElementById("qv-analyze-btn");
+    const copyBtn = document.getElementById("qv-copy-btn");
+    const outputEl = document.getElementById("qv-mentor-output");
+    const statusEl = document.getElementById("qv-status");
+
+    function openPanel() {
+      if (!panel) return;
+      panel.hidden = false;
+      panel.scrollIntoView({ behavior: "smooth", block: "nearest" });
     }
 
-    .qv-faculty-frame {
-      border-radius: 12px;
-      overflow: hidden;
-      border: 2px solid rgba(0, 98, 51, 0.22);
-      background: var(--dz-white);
+    if (toggleBtn && panel) {
+      toggleBtn.addEventListener("click", () => {
+        panel.hidden = !panel.hidden;
+      });
+    }
+    if (heroCtaBtn) {
+      heroCtaBtn.addEventListener("click", openPanel);
+    }
+    if (closeBtn && panel) {
+      closeBtn.addEventListener("click", () => {
+        panel.hidden = true;
+      });
     }
 
-    .qv-faculty-frame img {
-      display: block;
-      width: 100%;
-      height: 230px;
-      object-fit: cover;
+    document.querySelectorAll(".qv-chip").forEach((chip) => {
+      chip.addEventListener("click", () => {
+        const presetKey = chip.getAttribute("data-preset");
+        const dict = I18N[currentLang] || I18N.fr;
+        const textarea = document.getElementById("qv-project");
+        const focusSelect = document.getElementById("qv-focus");
+        if (textarea && dict.presets && dict.presets[presetKey]) {
+          textarea.value = dict.presets[presetKey];
+        }
+        if (focusSelect && dict.presets && dict.presets[presetKey]) {
+          if (presetKey === "idea") focusSelect.value = "idea";
+          if (presetKey === "feasibility") focusSelect.value = "feasibility";
+          if (presetKey === "profitability") focusSelect.value = "profitability";
+          if (presetKey === "risks") focusSelect.value = "risks";
+        }
+        openPanel();
+      });
+    });
+
+    if (analyzeBtn && outputEl) {
+      analyzeBtn.addEventListener("click", () => {
+        const dict = I18N[currentLang] || I18N.fr;
+        const domainKey = document.getElementById("qv-domain").value || "langues";
+        const focusKey = document.getElementById("qv-focus").value || "all";
+        const userText = document.getElementById("qv-project").value.trim();
+        const dom = dict.domains[domainKey] || dict.domains.langues;
+
+        outputEl.textContent = dict.buildAnalysis(domainKey, focusKey, userText, dom);
+        outputEl.hidden = false;
+        copyBtn.disabled = false;
+        statusEl.textContent = "";
+      });
     }
 
-    .qv-faculty-caption {
-      padding: 10px 14px;
-      background: var(--dz-green-soft);
-      color: var(--dz-green-dark);
-      font-size: 0.84rem;
-      font-weight: 700;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
+    if (copyBtn && outputEl) {
+      copyBtn.addEventListener("click", async () => {
+        const dict = I18N[currentLang] || I18N.fr;
+        if (!outputEl.textContent) return;
+        try {
+          await navigator.clipboard.writeText(outputEl.textContent);
+          statusEl.textContent = dict.copied;
+        } catch (e) {
+          statusEl.textContent = "";
+        }
+      });
     }
 
-    .qv-grid-3 {
-      margin-top: 22px;
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 16px;
-    }
-
-    .qv-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-top: 4px solid var(--dz-green);
-      border-radius: 12px;
-      padding: 18px;
-      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.04);
-    }
-
-    .qv-card:nth-child(2) {
-      border-top-color: var(--dz-red);
-    }
-
-    .qv-card h2 {
-      margin: 0 0 8px;
-      font-size: 1.05rem;
-      color: var(--ink);
-    }
-
-    .qv-card p {
-      margin: 0;
-      font-size: 0.9rem;
-      color: var(--muted);
-      line-height: 1.5;
-    }
-  </style>
-</head>
-<body>
-  <div class="dz-ribbon" aria-hidden="true"></div>
-
-  <!-- Barre supérieure : Drapeau algérien + Sélecteur de langue + Mentor IA -->
-  <div id="qv-top-bar" class="qv-top-bar">
-    <div class="qv-top-inner">
-      <div class="qv-brand-badge">
-        <!-- Drapeau de l'Algérie (SVG) -->
-        <svg class="dz-flag" viewBox="0 0 900 600" role="img" aria-label="Drapeau algérien">
-          <rect width="450" height="600" x="0" y="0" fill="#006233" />
-          <rect width="450" height="600" x="450" y="0" fill="#FFFFFF" />
-          <circle cx="485" cy="300" r="150" fill="#D21034" />
-          <circle cx="515" cy="300" r="120" fill="#FFFFFF" />
-          <polygon
-            points="540,300 455,272 507,344 507,256 455,328"
-            fill="#D21034"
-          />
-        </svg>
-        <div class="qv-brand-text">
-          <span class="qv-brand-title" data-i18n="brand_title">Quill &amp; Venture — Annaba</span>
-          <span class="qv-brand-sub" data-i18n="brand_sub">Faculté des Lettres et des Langues • Arrêté 1275</span>
-        </div>
-      </div>
-
-      <div class="qv-controls-right">
-        <div class="qv-lang-switch" role="group" aria-label="Language switcher">
-          <button type="button" class="qv-lang-btn" data-lang="ar">AR</button>
-          <button type="button" class="qv-lang-btn active" data-lang="fr">FR</button>
-          <button type="button" class="qv-lang-btn" data-lang="en">EN</button>
-          <button type="button" class="qv-lang-btn" data-lang="it">IT</button>
-        </div>
-
-        <div class="qv-mentor-actions">
-          <button type="button" id="qv-toggle-mentor" class="qv-btn qv-btn-primary">
-            <span data-i18n="mentor_btn">Mentor IA</span>
-          </button>
-        </div>
-      </div>
-    </div>
-
-    <!-- Panneau guidé du Mentor IA entrepreneurial -->
-    <section id="qv-mentor-panel" class="qv-mentor-panel" hidden>
-      <div class="qv-mentor-header">
-        <div>
-          <h2 class="qv-mentor-title" data-i18n="mentor_title">
-            Mentor IA Entrepreneurial — Lettres, Langues, Culture &amp; Arts
-          </h2>
-          <p class="qv-mentor-subtitle" data-i18n="mentor_subtitle">
-            Idée de startup, faisabilité, rentabilité, risques et perspectives (Arrêté 1275) — en arabe, français, anglais ou italien.
-          </p>
-        </div>
-        <button type="button" id="qv-close-mentor" class="qv-close-btn" aria-label="Close">✕</button>
-      </div>
-
-      <!-- Raccourcis thématiques pour étudiants et enseignants -->
-      <div class="qv-chips" aria-label="Exemples de thématiques">
-        <button type="button" class="qv-chip" data-preset="idea" data-i18n="preset_idea">💡 Trouver une idée</button>
-        <button type="button" class="qv-chip" data-preset="feasibility" data-i18n="preset_feasibility">🧭 Faisabilité &amp; 1275</button>
-        <button type="button" class
+    setupVisuals();
+    applyLanguage("fr");
+  })();
+  </script>
+</body>
+</html>
