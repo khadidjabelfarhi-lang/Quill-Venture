@@ -1,199 +1,177 @@
-<!-- Barre supérieure : Sélecteur de langue + Mentor IA -->
-<div id="qv-top-bar" class="qv-top-bar">
-  <div class="qv-top-inner">
-    <div class="qv-lang-switch" role="group" aria-label="Language switcher">
-      <button type="button" class="qv-lang-btn active" data-lang="fr">FR</button>
-      <button type="button" class="qv-lang-btn" data-lang="ar">AR</button>
-      <button type="button" class="qv-lang-btn" data-lang="en">EN</button>
-      <button type="button" class="qv-lang-btn" data-lang="it">IT</button>
-    </div>
+<script>
+(function () {
+  const QV_I18N = {
+    fr: {
+      htmlLang: "fr",
+      dir: "ltr",
+      mentor_btn: "Mentor IA",
+      open_gem: "Ouvrir l'espace IA",
+      mentor_title: "Mentor IA — Guidage structuré",
+      mentor_subtitle: "Clarifiez votre projet étape par étape et générez un brief clair dans la langue choisie.",
+      label_idea: "1. Idée ou sujet principal",
+      placeholder_idea: "Ex. : outil pédagogique multilingue ou projet culturel",
+      label_audience: "2. Public visé ou contexte",
+      placeholder_audience: "Ex. : étudiants, enseignants, porteurs de projet",
+      label_goal: "3. Objectif ou question prioritaire",
+      placeholder_goal: "Ex. : structurer la démarche, évaluer la faisabilité ou les prochaines étapes",
+      btn_generate: "Préparer le brief pour le Mentor",
+      btn_copy: "Copier le brief",
+      copied: "Brief copié.",
+      missing: "Renseignez au moins une idée ou un objectif.",
+      template: (idea, audience, goal) =>
+        `Agis comme un mentor structuré et exigeant avec bienveillance.\nLangue de réponse : Français.\n\nContexte du projet :\n- Idée / sujet : ${idea || "Non précisé"}\n- Public / contexte : ${audience || "Non précisé"}\n- Objectif / question : ${goal || "Non précisé"}\n\nAide-moi en 3 points clairs : 1) diagnostic rapide, 2) points de vigilance/faisabilité, 3) prochaine action concrète.`
+    },
+    ar: {
+      htmlLang: "ar",
+      dir: "rtl",
+      mentor_btn: "الموجّه الذكي (AI)",
+      open_gem: "فتح فضاء الذكاء الاصطناعي",
+      mentor_title: "الموجّه الذكي — توجيه منظّم خطوة بخطوة",
+      mentor_subtitle: "وضّح فكرتك واطرح سؤالك بلغة واضحة للحصول على خطة عمل منظّمة.",
+      label_idea: "1. الفكرة أو الموضوع الأساسي",
+      placeholder_idea: "مثال: مبادرة ثقافية أو مشروع تعليمي متعدد اللغات",
+      label_audience: "2. الفئة المستهدفة أو السياق",
+      placeholder_audience: "مثال: طلبة، أساتذة، أصحاب مشروع",
+      label_goal: "3. الهدف أو السؤال الأساسي",
+      placeholder_goal: "مثال: تنظيم الخطوات، دراسة الجدوى، أو تحديد الخطوة التالية",
+      btn_generate: "إعداد الملخص للموجّه",
+      btn_copy: "نسخ الملخص",
+      copied: "تم نسخ الملخص.",
+      missing: "يرجى إدخال فكرة أو هدف واحد على الأقل.",
+      template: (idea, audience, goal) =>
+        `تصرّف كموجه منهجي واضح ودقيق.\nلغة الإجابة: العربية.\n\nمعطيات المشروع:\n- الفكرة / الموضوع: ${idea || "غير محدد"}\n- الفئة / السياق: ${audience || "غير محدد"}\n- الهدف / السؤال: ${goal || "غير محدد"}\n\nقدّم إجابة مختصرة ومنظّمة في 3 نقاط: 1) تشخيص أولي، 2) نقاط الانتباه أو الجدوى، 3) خطوة عملية فورية.`
+    },
+    en: {
+      htmlLang: "en",
+      dir: "ltr",
+      mentor_btn: "AI Mentor",
+      open_gem: "Open AI Space",
+      mentor_title: "AI Mentor — Structured Guidance",
+      mentor_subtitle: "Clarify your project step by step and generate a structured brief in the selected language.",
+      label_idea: "1. Core idea or topic",
+      placeholder_idea: "e.g., multilingual learning initiative or cultural project",
+      label_audience: "2. Target audience or context",
+      placeholder_audience: "e.g., students, educators, project leads",
+      label_goal: "3. Main goal or priority question",
+      placeholder_goal: "e.g., structure the workflow, assess feasibility, or pick the next step",
+      btn_generate: "Prepare Mentor Brief",
+      btn_copy: "Copy Brief",
+      copied: "Brief copied.",
+      missing: "Please enter at least an idea or a goal.",
+      template: (idea, audience, goal) =>
+        `Act as a clear, structured, and constructive mentor.\nResponse language: English.\n\nProject context:\n- Idea / topic: ${idea || "Not specified"}\n- Audience / context: ${audience || "Not specified"}\n- Goal / question: ${goal || "Not specified"}\n\nProvide a concise response in 3 parts: 1) quick diagnosis, 2) key feasibility/risk points, 3) immediate next action.`
+    },
+    it: {
+      htmlLang: "it",
+      dir: "ltr",
+      mentor_btn: "Mentor IA",
+      open_gem: "Apri spazio IA",
+      mentor_title: "Mentor IA — Guida strutturata",
+      mentor_subtitle: "Chiarisci il progetto passo dopo passo e genera un brief nella lingua selezionata.",
+      label_idea: "1. Idea o tema principale",
+      placeholder_idea: "Es. iniziativa didattica multilingue o progetto culturale",
+      label_audience: "2. Pubblico o contesto",
+      placeholder_audience: "Es. studenti, docenti, proponenti",
+      label_goal: "3. Obiettivo o domanda prioritaria",
+      placeholder_goal: "Es. strutturare il percorso, valutare la fattibilità o il prossimo passo",
+      btn_generate: "Prepara il brief per il Mentor",
+      btn_copy: "Copia il brief",
+      copied: "Brief copiato.",
+      missing: "Inserisci almeno un'idea o un obiettivo.",
+      template: (idea, audience, goal) =>
+        `Agisci come un mentore chiaro, strutturato e costruttivo.\nLingua di risposta: Italiano.\n\nContesto del progetto:\n- Idea / tema: ${idea || "Non specificato"}\n- Pubblico / contesto: ${audience || "Non specificato"}\n- Obiettivo / domanda: ${goal || "Non specificato"}\n\nRispondi in 3 punti chiari: 1) diagnosi rapida, 2) aspetti di fattibilità/attenzione, 3) prossima azione concreta.`
+    }
+  };
 
-    <div class="qv-mentor-actions">
-      <button type="button" id="qv-toggle-mentor" class="qv-btn qv-btn-primary">
-        <span data-i18n="mentor_btn">Mentor IA</span>
-      </button>
-      <!-- Optionnel : remplacez # par l'URL de votre Gem ou espace dédié -->
-      <a id="qv-external-link" href="#" target="_blank" rel="noopener noreferrer" class="qv-btn qv-btn-ghost">
-        <span data-i18n="open_gem">Ouvrir l'espace IA</span>
-      </a>
-    </div>
-  </div>
+  let currentLang = "fr";
 
-  <!-- Panneau guidé du Mentor IA -->
-  <section id="qv-mentor-panel" class="qv-mentor-panel" hidden>
-    <div class="qv-mentor-header">
-      <div>
-        <h2 class="qv-mentor-title" data-i18n="mentor_title">Mentor IA — Guidage structuré</h2>
-        <p class="qv-mentor-subtitle" data-i18n="mentor_subtitle">
-          Clarifiez votre projet étape par étape et générez un prompt clair dans la langue choisie.
-        </p>
-      </div>
-      <button type="button" id="qv-close-mentor" class="qv-close-btn" aria-label="Close">✕</button>
-    </div>
+  function applyMentorLanguage(lang) {
+    const dict = QV_I18N[lang] || QV_I18N.fr;
+    currentLang = lang;
 
-    <div class="qv-mentor-grid">
-      <label class="qv-field">
-        <span data-i18n="label_idea">1. Idée ou sujet principal</span>
-        <input id="qv-idea" type="text" placeholder="" />
-      </label>
+    document.documentElement.lang = dict.htmlLang;
+    document.documentElement.dir = dict.dir;
 
-      <label class="qv-field">
-        <span data-i18n="label_audience">2. Public visé ou contexte</span>
-        <input id="qv-audience" type="text" placeholder="" />
-      </label>
+    document.querySelectorAll("[data-i18n]").forEach((el) => {
+      const key = el.getAttribute("data-i18n");
+      if (dict[key]) el.textContent = dict[key];
+    });
 
-      <label class="qv-field qv-field-full">
-        <span data-i18n="label_goal">3. Objectif ou question prioritaire</span>
-        <textarea id="qv-goal" rows="2"></textarea>
-      </label>
-    </div>
+    const ideaInput = document.getElementById("qv-idea");
+    const audienceInput = document.getElementById("qv-audience");
+    const goalInput = document.getElementById("qv-goal");
+    if (ideaInput) ideaInput.placeholder = dict.placeholder_idea;
+    if (audienceInput) audienceInput.placeholder = dict.placeholder_audience;
+    if (goalInput) goalInput.placeholder = dict.placeholder_goal;
 
-    <div class="qv-mentor-footer">
-      <button type="button" id="qv-generate-prompt" class="qv-btn qv-btn-primary">
-        <span data-i18n="btn_generate">Préparer le brief pour le Mentor</span>
-      </button>
-      <button type="button" id="qv-copy-prompt" class="qv-btn qv-btn-secondary" disabled>
-        <span data-i18n="btn_copy">Copier le brief</span>
-      </button>
-      <span id="qv-status" class="qv-status" role="status"></span>
-    </div>
+    document.querySelectorAll(".qv-lang-btn").forEach((btn) => {
+      btn.classList.toggle("active", btn.getAttribute("data-lang") === lang);
+    });
 
-    <pre id="qv-prompt-output" class="qv-prompt-output" hidden></pre>
-  </section>
-</div>
+    // Si vous avez déjà une fonction de traduction dans votre page, on peut l'appeler ici si besoin :
+    if (typeof window.applyStaticTranslations === "function") {
+      try { window.applyStaticTranslations(lang); } catch (e) {}
+    }
 
-<style>
-  .qv-top-bar {
-    position: sticky;
-    top: 0;
-    z-index: 999;
-    background: #ffffff;
-    border-bottom: 1px solid #d8dee9;
-    padding: 10px 16px;
-    font-family: system-ui, -apple-system, sans-serif;
+    const statusEl = document.getElementById("qv-status");
+    if (statusEl) statusEl.textContent = "";
   }
-  .qv-top-inner {
-    max-width: 1120px;
-    margin: 0 auto;
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 10px;
+
+  document.querySelectorAll(".qv-lang-btn").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      applyMentorLanguage(btn.getAttribute("data-lang"));
+    });
+  });
+
+  const panel = document.getElementById("qv-mentor-panel");
+  const toggleBtn = document.getElementById("qv-toggle-mentor");
+  const closeBtn = document.getElementById("qv-close-mentor");
+  const generateBtn = document.getElementById("qv-generate-prompt");
+  const copyBtn = document.getElementById("qv-copy-prompt");
+  const outputEl = document.getElementById("qv-prompt-output");
+  const statusEl = document.getElementById("qv-status");
+
+  if (toggleBtn && panel) {
+    toggleBtn.addEventListener("click", () => {
+      panel.hidden = !panel.hidden;
+    });
   }
-  .qv-lang-switch, .qv-mentor-actions, .qv-mentor-footer {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 8px;
+  if (closeBtn && panel) {
+    closeBtn.addEventListener("click", () => {
+      panel.hidden = true;
+    });
   }
-  .qv-lang-btn {
-    border: 1px solid #cbd5e1;
-    background: #f8fafc;
-    color: #0f172a;
-    padding: 6px 12px;
-    border-radius: 6px;
-    font-weight: 600;
-    cursor: pointer;
+  if (generateBtn && outputEl) {
+    generateBtn.addEventListener("click", () => {
+      const dict = QV_I18N[currentLang] || QV_I18N.fr;
+      const idea = document.getElementById("qv-idea").value.trim();
+      const audience = document.getElementById("qv-audience").value.trim();
+      const goal = document.getElementById("qv-goal").value.trim();
+
+      if (!idea && !audience && !goal) {
+        statusEl.textContent = dict.missing;
+        return;
+      }
+
+      outputEl.textContent = dict.template(idea, audience, goal);
+      outputEl.hidden = false;
+      copyBtn.disabled = false;
+      statusEl.textContent = "";
+    });
   }
-  .qv-lang-btn.active {
-    background: #0f172a;
-    color: #ffffff;
-    border-color: #0f172a;
+  if (copyBtn && outputEl) {
+    copyBtn.addEventListener("click", async () => {
+      const dict = QV_I18N[currentLang] || QV_I18N.fr;
+      if (!outputEl.textContent) return;
+      try {
+        await navigator.clipboard.writeText(outputEl.textContent);
+        statusEl.textContent = dict.copied;
+      } catch (e) {
+        statusEl.textContent = "";
+      }
+    });
   }
-  .qv-btn {
-    border-radius: 6px;
-    padding: 7px 14px;
-    font-size: 0.9rem;
-    font-weight: 600;
-    cursor: pointer;
-    text-decoration: none;
-    border: 1px solid transparent;
-  }
-  .qv-btn-primary {
-    background: #1d4ed8;
-    color: #ffffff;
-  }
-  .qv-btn-secondary {
-    background: #e2e8f0;
-    color: #0f172a;
-  }
-  .qv-btn-ghost {
-    background: transparent;
-    color: #1d4ed8;
-    border-color: #93c5fd;
-  }
-  .qv-btn:disabled {
-    opacity: 0.5;
-    cursor: not-allowed;
-  }
-  .qv-mentor-panel {
-    max-width: 1120px;
-    margin: 12px auto 4px;
-    padding: 16px;
-    border: 1px solid #cbd5e1;
-    border-radius: 10px;
-    background: #f8fafc;
-  }
-  .qv-mentor-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-start;
-    gap: 12px;
-    margin-bottom: 12px;
-  }
-  .qv-mentor-title {
-    margin: 0 0 4px;
-    font-size: 1.05rem;
-  }
-  .qv-mentor-subtitle {
-    margin: 0;
-    font-size: 0.9rem;
-    color: #475569;
-  }
-  .qv-close-btn {
-    background: transparent;
-    border: none;
-    font-size: 1.1rem;
-    cursor: pointer;
-    padding: 4px 8px;
-  }
-  .qv-mentor-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-    gap: 12px;
-    margin-bottom: 12px;
-  }
-  .qv-field {
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-    font-size: 0.88rem;
-    font-weight: 600;
-  }
-  .qv-field-full {
-    grid-column: 1 / -1;
-  }
-  .qv-field input, .qv-field textarea {
-    padding: 8px 10px;
-    border: 1px solid #cbd5e1;
-    border-radius: 6px;
-    background: #ffffff;
-    font-family: inherit;
-    font-weight: 400;
-  }
-  .qv-prompt-output {
-    margin-top: 12px;
-    padding: 12px;
-    background: #ffffff;
-    border: 1px solid #cbd5e1;
-    border-radius: 6px;
-    white-space: pre-wrap;
-    font-size: 0.88rem;
-  }
-  .qv-status {
-    font-size: 0.85rem;
-    color: #0f766e;
-    font-weight: 600;
-  }
-</style>
+
+  applyMentorLanguage("fr");
+})();
+</script>
