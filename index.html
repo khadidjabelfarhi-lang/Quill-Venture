@@ -1,177 +1,472 @@
-<script>
-(function () {
-  const QV_I18N = {
-    fr: {
-      htmlLang: "fr",
-      dir: "ltr",
-      mentor_btn: "Mentor IA",
-      open_gem: "Ouvrir l'espace IA",
-      mentor_title: "Mentor IA — Guidage structuré",
-      mentor_subtitle: "Clarifiez votre projet étape par étape et générez un brief clair dans la langue choisie.",
-      label_idea: "1. Idée ou sujet principal",
-      placeholder_idea: "Ex. : outil pédagogique multilingue ou projet culturel",
-      label_audience: "2. Public visé ou contexte",
-      placeholder_audience: "Ex. : étudiants, enseignants, porteurs de projet",
-      label_goal: "3. Objectif ou question prioritaire",
-      placeholder_goal: "Ex. : structurer la démarche, évaluer la faisabilité ou les prochaines étapes",
-      btn_generate: "Préparer le brief pour le Mentor",
-      btn_copy: "Copier le brief",
-      copied: "Brief copié.",
-      missing: "Renseignez au moins une idée ou un objectif.",
-      template: (idea, audience, goal) =>
-        `Agis comme un mentor structuré et exigeant avec bienveillance.\nLangue de réponse : Français.\n\nContexte du projet :\n- Idée / sujet : ${idea || "Non précisé"}\n- Public / contexte : ${audience || "Non précisé"}\n- Objectif / question : ${goal || "Non précisé"}\n\nAide-moi en 3 points clairs : 1) diagnostic rapide, 2) points de vigilance/faisabilité, 3) prochaine action concrète.`
-    },
-    ar: {
-      htmlLang: "ar",
-      dir: "rtl",
-      mentor_btn: "الموجّه الذكي (AI)",
-      open_gem: "فتح فضاء الذكاء الاصطناعي",
-      mentor_title: "الموجّه الذكي — توجيه منظّم خطوة بخطوة",
-      mentor_subtitle: "وضّح فكرتك واطرح سؤالك بلغة واضحة للحصول على خطة عمل منظّمة.",
-      label_idea: "1. الفكرة أو الموضوع الأساسي",
-      placeholder_idea: "مثال: مبادرة ثقافية أو مشروع تعليمي متعدد اللغات",
-      label_audience: "2. الفئة المستهدفة أو السياق",
-      placeholder_audience: "مثال: طلبة، أساتذة، أصحاب مشروع",
-      label_goal: "3. الهدف أو السؤال الأساسي",
-      placeholder_goal: "مثال: تنظيم الخطوات، دراسة الجدوى، أو تحديد الخطوة التالية",
-      btn_generate: "إعداد الملخص للموجّه",
-      btn_copy: "نسخ الملخص",
-      copied: "تم نسخ الملخص.",
-      missing: "يرجى إدخال فكرة أو هدف واحد على الأقل.",
-      template: (idea, audience, goal) =>
-        `تصرّف كموجه منهجي واضح ودقيق.\nلغة الإجابة: العربية.\n\nمعطيات المشروع:\n- الفكرة / الموضوع: ${idea || "غير محدد"}\n- الفئة / السياق: ${audience || "غير محدد"}\n- الهدف / السؤال: ${goal || "غير محدد"}\n\nقدّم إجابة مختصرة ومنظّمة في 3 نقاط: 1) تشخيص أولي، 2) نقاط الانتباه أو الجدوى، 3) خطوة عملية فورية.`
-    },
-    en: {
-      htmlLang: "en",
-      dir: "ltr",
-      mentor_btn: "AI Mentor",
-      open_gem: "Open AI Space",
-      mentor_title: "AI Mentor — Structured Guidance",
-      mentor_subtitle: "Clarify your project step by step and generate a structured brief in the selected language.",
-      label_idea: "1. Core idea or topic",
-      placeholder_idea: "e.g., multilingual learning initiative or cultural project",
-      label_audience: "2. Target audience or context",
-      placeholder_audience: "e.g., students, educators, project leads",
-      label_goal: "3. Main goal or priority question",
-      placeholder_goal: "e.g., structure the workflow, assess feasibility, or pick the next step",
-      btn_generate: "Prepare Mentor Brief",
-      btn_copy: "Copy Brief",
-      copied: "Brief copied.",
-      missing: "Please enter at least an idea or a goal.",
-      template: (idea, audience, goal) =>
-        `Act as a clear, structured, and constructive mentor.\nResponse language: English.\n\nProject context:\n- Idea / topic: ${idea || "Not specified"}\n- Audience / context: ${audience || "Not specified"}\n- Goal / question: ${goal || "Not specified"}\n\nProvide a concise response in 3 parts: 1) quick diagnosis, 2) key feasibility/risk points, 3) immediate next action.`
-    },
-    it: {
-      htmlLang: "it",
-      dir: "ltr",
-      mentor_btn: "Mentor IA",
-      open_gem: "Apri spazio IA",
-      mentor_title: "Mentor IA — Guida strutturata",
-      mentor_subtitle: "Chiarisci il progetto passo dopo passo e genera un brief nella lingua selezionata.",
-      label_idea: "1. Idea o tema principale",
-      placeholder_idea: "Es. iniziativa didattica multilingue o progetto culturale",
-      label_audience: "2. Pubblico o contesto",
-      placeholder_audience: "Es. studenti, docenti, proponenti",
-      label_goal: "3. Obiettivo o domanda prioritaria",
-      placeholder_goal: "Es. strutturare il percorso, valutare la fattibilità o il prossimo passo",
-      btn_generate: "Prepara il brief per il Mentor",
-      btn_copy: "Copia il brief",
-      copied: "Brief copiato.",
-      missing: "Inserisci almeno un'idea o un obiettivo.",
-      template: (idea, audience, goal) =>
-        `Agisci come un mentore chiaro, strutturato e costruttivo.\nLingua di risposta: Italiano.\n\nContesto del progetto:\n- Idea / tema: ${idea || "Non specificato"}\n- Pubblico / contesto: ${audience || "Non specificato"}\n- Obiettivo / domanda: ${goal || "Non specificato"}\n\nRispondi in 3 punti chiari: 1) diagnosi rapida, 2) aspetti di fattibilità/attenzione, 3) prossima azione concreta.`
-    }
-  };
-
-  let currentLang = "fr";
-
-  function applyMentorLanguage(lang) {
-    const dict = QV_I18N[lang] || QV_I18N.fr;
-    currentLang = lang;
-
-    document.documentElement.lang = dict.htmlLang;
-    document.documentElement.dir = dict.dir;
-
-    document.querySelectorAll("[data-i18n]").forEach((el) => {
-      const key = el.getAttribute("data-i18n");
-      if (dict[key]) el.textContent = dict[key];
-    });
-
-    const ideaInput = document.getElementById("qv-idea");
-    const audienceInput = document.getElementById("qv-audience");
-    const goalInput = document.getElementById("qv-goal");
-    if (ideaInput) ideaInput.placeholder = dict.placeholder_idea;
-    if (audienceInput) audienceInput.placeholder = dict.placeholder_audience;
-    if (goalInput) goalInput.placeholder = dict.placeholder_goal;
-
-    document.querySelectorAll(".qv-lang-btn").forEach((btn) => {
-      btn.classList.toggle("active", btn.getAttribute("data-lang") === lang);
-    });
-
-    // Si vous avez déjà une fonction de traduction dans votre page, on peut l'appeler ici si besoin :
-    if (typeof window.applyStaticTranslations === "function") {
-      try { window.applyStaticTranslations(lang); } catch (e) {}
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Quill &amp; Venture — Faculté des Lettres et des Langues | Annaba</title>
+  <style>
+    :root {
+      --dz-green: #006233;
+      --dz-green-dark: #004725;
+      --dz-green-soft: #e9f5ef;
+      --dz-red: #d21034;
+      --dz-red-soft: #fdecef;
+      --dz-white: #ffffff;
+      --surface: rgba(255, 255, 255, 0.94);
+      --surface-subtle: #f8fafc;
+      --ink: #0f172a;
+      --muted: #475569;
+      --border: #cbd5e1;
+      --bg-photo: none;
     }
 
-    const statusEl = document.getElementById("qv-status");
-    if (statusEl) statusEl.textContent = "";
-  }
+    * { box-sizing: border-box; }
 
-  document.querySelectorAll(".qv-lang-btn").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      applyMentorLanguage(btn.getAttribute("data-lang"));
-    });
-  });
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      color: var(--ink);
+      background-color: #f4f7f5;
+      background-image:
+        linear-gradient(135deg, rgba(255, 255, 255, 0.92) 0%, rgba(233, 245, 239, 0.88) 55%, rgba(253, 236, 239, 0.85) 100%),
+        var(--bg-photo);
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+    }
 
-  const panel = document.getElementById("qv-mentor-panel");
-  const toggleBtn = document.getElementById("qv-toggle-mentor");
-  const closeBtn = document.getElementById("qv-close-mentor");
-  const generateBtn = document.getElementById("qv-generate-prompt");
-  const copyBtn = document.getElementById("qv-copy-prompt");
-  const outputEl = document.getElementById("qv-prompt-output");
-  const statusEl = document.getElementById("qv-status");
+    /* Bande tricolore discrète tout en haut */
+    .dz-ribbon {
+      height: 5px;
+      width: 100%;
+      background: linear-gradient(90deg, var(--dz-green) 0% 34%, var(--dz-white) 34% 66%, var(--dz-red) 66% 100%);
+      border-bottom: 1px solid rgba(15, 23, 42, 0.08);
+    }
 
-  if (toggleBtn && panel) {
-    toggleBtn.addEventListener("click", () => {
-      panel.hidden = !panel.hidden;
-    });
-  }
-  if (closeBtn && panel) {
-    closeBtn.addEventListener("click", () => {
-      panel.hidden = true;
-    });
-  }
-  if (generateBtn && outputEl) {
-    generateBtn.addEventListener("click", () => {
-      const dict = QV_I18N[currentLang] || QV_I18N.fr;
-      const idea = document.getElementById("qv-idea").value.trim();
-      const audience = document.getElementById("qv-audience").value.trim();
-      const goal = document.getElementById("qv-goal").value.trim();
+    /* Barre supérieure collante : Langues + Mentor IA + Drapeau */
+    .qv-top-bar {
+      position: sticky;
+      top: 0;
+      z-index: 999;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 2px solid var(--dz-green);
+      box-shadow: 0 4px 18px rgba(0, 71, 37, 0.08);
+    }
 
-      if (!idea && !audience && !goal) {
-        statusEl.textContent = dict.missing;
-        return;
+    .qv-top-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 10px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .qv-brand-badge {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .dz-flag {
+      width: 34px;
+      height: 22px;
+      border-radius: 3px;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.22);
+      flex-shrink: 0;
+      border: 1px solid rgba(15, 23, 42, 0.14);
+    }
+
+    .qv-brand-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.2;
+    }
+
+    .qv-brand-title {
+      font-weight: 800;
+      font-size: 0.98rem;
+      color: var(--dz-green-dark);
+    }
+
+    .qv-brand-sub {
+      font-size: 0.78rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .qv-controls-right {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .qv-lang-switch,
+    .qv-mentor-actions,
+    .qv-mentor-footer,
+    .qv-chips {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .qv-lang-btn {
+      border: 1px solid var(--border);
+      background: var(--dz-white);
+      color: var(--ink);
+      padding: 6px 11px;
+      border-radius: 6px;
+      font-weight: 700;
+      font-size: 0.82rem;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .qv-lang-btn:hover {
+      border-color: var(--dz-green);
+      background: var(--dz-green-soft);
+    }
+
+    .qv-lang-btn.active {
+      background: var(--dz-green);
+      color: var(--dz-white);
+      border-color: var(--dz-green);
+    }
+
+    .qv-btn {
+      border-radius: 7px;
+      padding: 8px 14px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      border: 1px solid transparent;
+      transition: all 0.15s ease;
+    }
+
+    .qv-btn-primary {
+      background: var(--dz-green);
+      color: var(--dz-white);
+    }
+
+    .qv-btn-primary:hover {
+      background: var(--dz-green-dark);
+    }
+
+    .qv-btn-accent {
+      background: var(--dz-red);
+      color: var(--dz-white);
+    }
+
+    .qv-btn-accent:hover {
+      filter: brightness(0.92);
+    }
+
+    .qv-btn-secondary {
+      background: #e2e8f0;
+      color: var(--ink);
+    }
+
+    .qv-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    /* Panneau Mentor IA en haut */
+    .qv-mentor-panel {
+      max-width: 1180px;
+      margin: 0 auto 14px;
+      padding: 18px;
+      border: 1px solid rgba(0, 98, 51, 0.25);
+      border-top: 4px solid var(--dz-red);
+      border-radius: 12px;
+      background: var(--dz-white);
+      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.08);
+    }
+
+    .qv-mentor-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .qv-mentor-title {
+      margin: 0 0 4px;
+      font-size: 1.1rem;
+      color: var(--dz-green-dark);
+    }
+
+    .qv-mentor-subtitle {
+      margin: 0;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .qv-close-btn {
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      font-size: 1rem;
+      cursor: pointer;
+      padding: 4px 10px;
+      color: var(--ink);
+    }
+
+    .qv-chip {
+      border: 1px solid #bbf7d0;
+      background: var(--dz-green-soft);
+      color: var(--dz-green-dark);
+      border-radius: 999px;
+      padding: 5px 11px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .qv-chip:hover {
+      background: #d1fae5;
+    }
+
+    .qv-mentor-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      margin: 12px 0;
+    }
+
+    .qv-field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 0.86rem;
+      font-weight: 700;
+    }
+
+    .qv-field-full {
+      grid-column: 1 / -1;
+    }
+
+    .qv-field input,
+    .qv-field select,
+    .qv-field textarea {
+      padding: 9px 11px;
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      background: var(--dz-white);
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 400;
+      color: var(--ink);
+    }
+
+    .qv-field input:focus,
+    .qv-field select:focus,
+    .qv-field textarea:focus {
+      outline: 2px solid rgba(0, 98, 51, 0.25);
+      border-color: var(--dz-green);
+    }
+
+    .qv-output-box {
+      margin-top: 14px;
+      padding: 14px;
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--dz-green);
+      border-radius: 8px;
+      white-space: pre-wrap;
+      font-size: 0.88rem;
+      line-height: 1.5;
+    }
+
+    [dir="rtl"] .qv-output-box {
+      border-left: 1px solid var(--border);
+      border-right: 4px solid var(--dz-green);
+    }
+
+    .qv-status {
+      font-size: 0.85rem;
+      color: var(--dz-green-dark);
+      font-weight: 700;
+    }
+
+    /* Contenu principal de l'espace numérique */
+    .qv-main {
+      max-width: 1180px;
+      margin: 22px auto 40px;
+      padding: 0 16px;
+    }
+
+    .qv-hero {
+      background: var(--surface);
+      border: 1px solid rgba(0, 98, 51, 0.18);
+      border-radius: 16px;
+      padding: 24px;
+      display: grid;
+      grid-template-columns: 1.25fr 0.95fr;
+      gap: 22px;
+      align-items: center;
+      box-shadow: 0 12px 30px rgba(15, 23, 42, 0.06);
+    }
+
+    @media (max-width: 860px) {
+      .qv-hero {
+        grid-template-columns: 1fr;
       }
+    }
 
-      outputEl.textContent = dict.template(idea, audience, goal);
-      outputEl.hidden = false;
-      copyBtn.disabled = false;
-      statusEl.textContent = "";
-    });
-  }
-  if (copyBtn && outputEl) {
-    copyBtn.addEventListener("click", async () => {
-      const dict = QV_I18N[currentLang] || QV_I18N.fr;
-      if (!outputEl.textContent) return;
-      try {
-        await navigator.clipboard.writeText(outputEl.textContent);
-        statusEl.textContent = dict.copied;
-      } catch (e) {
-        statusEl.textContent = "";
-      }
-    });
-  }
+    .qv-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--dz-red-soft);
+      color: var(--dz-red);
+      border: 1px solid rgba(210, 16, 52, 0.22);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
 
-  applyMentorLanguage("fr");
-})();
-</script>
+    .qv-hero h1 {
+      margin: 0 0 10px;
+      font-size: 1.65rem;
+      color: var(--dz-green-dark);
+      line-height: 1.25;
+    }
+
+    .qv-hero p {
+      margin: 0 0 14px;
+      color: var(--muted);
+      line-height: 1.55;
+      font-size: 0.96rem;
+    }
+
+    .qv-faculty-frame {
+      border-radius: 12px;
+      overflow: hidden;
+      border: 2px solid rgba(0, 98, 51, 0.22);
+      background: var(--dz-white);
+    }
+
+    .qv-faculty-frame img {
+      display: block;
+      width: 100%;
+      height: 230px;
+      object-fit: cover;
+    }
+
+    .qv-faculty-caption {
+      padding: 10px 14px;
+      background: var(--dz-green-soft);
+      color: var(--dz-green-dark);
+      font-size: 0.84rem;
+      font-weight: 700;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .qv-grid-3 {
+      margin-top: 22px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+    }
+
+    .qv-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--dz-green);
+      border-radius: 12px;
+      padding: 18px;
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.04);
+    }
+
+    .qv-card:nth-child(2) {
+      border-top-color: var(--dz-red);
+    }
+
+    .qv-card h2 {
+      margin: 0 0 8px;
+      font-size: 1.05rem;
+      color: var(--ink);
+    }
+
+    .qv-card p {
+      margin: 0;
+      font-size: 0.9rem;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+  </style>
+</head>
+<body>
+  <div class="dz-ribbon" aria-hidden="true"></div>
+
+  <!-- Barre supérieure : Drapeau algérien + Sélecteur de langue + Mentor IA -->
+  <div id="qv-top-bar" class="qv-top-bar">
+    <div class="qv-top-inner">
+      <div class="qv-brand-badge">
+        <!-- Drapeau de l'Algérie (SVG) -->
+        <svg class="dz-flag" viewBox="0 0 900 600" role="img" aria-label="Drapeau algérien">
+          <rect width="450" height="600" x="0" y="0" fill="#006233" />
+          <rect width="450" height="600" x="450" y="0" fill="#FFFFFF" />
+          <circle cx="485" cy="300" r="150" fill="#D21034" />
+          <circle cx="515" cy="300" r="120" fill="#FFFFFF" />
+          <polygon
+            points="540,300 455,272 507,344 507,256 455,328"
+            fill="#D21034"
+          />
+        </svg>
+        <div class="qv-brand-text">
+          <span class="qv-brand-title" data-i18n="brand_title">Quill &amp; Venture — Annaba</span>
+          <span class="qv-brand-sub" data-i18n="brand_sub">Faculté des Lettres et des Langues • Arrêté 1275</span>
+        </div>
+      </div>
+
+      <div class="qv-controls-right">
+        <div class="qv-lang-switch" role="group" aria-label="Language switcher">
+          <button type="button" class="qv-lang-btn" data-lang="ar">AR</button>
+          <button type="button" class="qv-lang-btn active" data-lang="fr">FR</button>
+          <button type="button" class="qv-lang-btn" data-lang="en">EN</button>
+          <button type="button" class="qv-lang-btn" data-lang="it">IT</button>
+        </div>
+
+        <div class="qv-mentor-actions">
+          <button type="button" id="qv-toggle-mentor" class="qv-btn qv-btn-primary">
+            <span data-i18n="mentor_btn">Mentor IA</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Panneau guidé du Mentor IA entrepreneurial -->
+    <section id="qv-mentor-panel" class="qv-mentor-panel" hidden>
+      <div class="qv-mentor-header">
+        <div>
+          <h2 class="qv-mentor-title" data-i18n="mentor_title">
+            Mentor IA Entrepreneurial — Lettres, Langues, Culture &amp; Arts
+          </h2>
+          <p class="qv-mentor-subtitle" data-i18n="mentor_subtitle">
+            Idée de startup, faisabilité, rentabilité, risques et perspectives (Arrêté 1275) — en arabe, français, anglais ou italien.
+          </p>
+        </div>
+        <button type="button" id="qv-close-mentor" class="qv-close-btn" aria-label="Close">✕</button>
+      </div>
+
+      <!-- Raccourcis thématiques pour étudiants et enseignants -->
+      <div class="qv-chips" aria-label="Exemples de thématiques">
+        <button type="button" class="qv-chip" data-preset="idea" data-i18n="preset_idea">💡 Trouver une idée</button>
+        <button type="button" class="qv-chip" data-preset="feasibility" data-i18n="preset_feasibility">🧭 Faisabilité &amp; 1275</button>
+        <button type="button" class
