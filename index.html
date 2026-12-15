@@ -1,1 +1,107 @@
-jvucucydydyxyd
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Quill & Venture | الريشة والمبادرة — Startup 2027 UBMA</title>
+  
+  <!-- Polices Google Fonts élégantes (Latin & Arabe) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cairo:wght@400;600;700;800&family=Cinzel:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            algeriaGreen: '#006233',
+            algeriaLight: '#10b981',
+            algeriaMint: '#ecfdf5',
+            algeriaRed: '#d21034',
+            magicGold: '#d4af37',
+            magicGoldLight: '#f3e5ab',
+            magicGoldDark: '#aa820a',
+          },
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'Cairo', 'sans-serif'],
+            serif: ['Cinzel', 'Amiri', 'serif'],
+            arabic: ['Cairo', 'Amiri', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Motifs et effets dorés magiques */
+    .gold-border {
+      border: 1.5px solid transparent;
+      background: linear-gradient(#ffffff, #ffffff) padding-box,
+                  linear-gradient(135deg, #d4af37 0%, #f9e29c 50%, #aa820a 100%) border-box;
+    }
+
+    .gold-gradient-text {
+      background: linear-gradient(135deg, #aa820a 0%, #d4af37 50%, #997300 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero-pattern {
+      background-color: #f4fbf7;
+      background-image: 
+        radial-gradient(at 0% 0%, rgba(16, 185, 129, 0.14) 0px, transparent 50%),
+        radial-gradient(at 100% 0%, rgba(212, 175, 55, 0.16) 0px, transparent 50%),
+        radial-gradient(at 50% 100%, rgba(0, 98, 51, 0.08) 0px, transparent 50%);
+    }
+
+    .magic-shimmer {
+      position: relative;
+      overflow: hidden;
+    }
+    .magic-shimmer::after {
+      content: "";
+      position: absolute;
+      top: -50%;
+      left: -60%;
+      width: 20%;
+      height: 200%;
+      background: rgba(255, 255, 255, 0.45);
+      transform: rotate(25deg);
+      animation: shimmer 6s infinite;
+    }
+    @keyframes shimmer {
+      0% { left: -60%; }
+      20% { left: 130%; }
+      100% { left: 130%; }
+    }
+
+    .card-hover {
+      transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+    }
+    .card-hover:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 14px 30px -8px rgba(0, 98, 51, 0.15), 0 0 15px rgba(212, 175, 55, 0.25);
+    }
+  </style>
+</head>
+<body class="bg-[#fafdfb] text-slate-800 antialiased selection:bg-emerald-200 selection:text-emerald-950">
+
+  <!-- Barre supérieure Drapeau Algérien & Doré -->
+  <div class="h-1.5 w-full bg-gradient-to-r from-[#006233] via-[#d4af37] to-[#d21034]"></div>
+
+  <!-- Navigation & Sélecteur 4 Langues -->
+  <header class="sticky top-0 z-50 bg-white/90 backdrop-blur-md border-b border-amber-200/70 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex flex-wrap items-center justify-between gap-4">
+      
+      <!-- Logo & Titre -->
+      <div class="flex items-center gap-3">
+        <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-[#006233] to-emerald-600 p-0.5 shadow-md flex items-center justify-center border border-amber-300">
+          <span class="text-white font-serif font-bold text-lg tracking-wider">Q&V</span>
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <h1 class="font-serif font-bold text-lg sm:text
