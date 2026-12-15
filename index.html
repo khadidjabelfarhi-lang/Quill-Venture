@@ -1,4 +1,478 @@
-  <!-- Espace numérique principal -->
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Quill &amp; Venture — Faculté des Lettres et des Langues | Annaba</title>
+  <style>
+    :root {
+      --dz-green: #006233;
+      --dz-green-dark: #004725;
+      --dz-green-soft: #e9f5ef;
+      --dz-red: #d21034;
+      --dz-red-soft: #fdecef;
+      --dz-white: #ffffff;
+      --surface: rgba(255, 255, 255, 0.95);
+      --surface-subtle: #f8fafc;
+      --ink: #0f172a;
+      --muted: #475569;
+      --border: #cbd5e1;
+      --bg-photo: none;
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      color: var(--ink);
+      background-color: #f4f7f5;
+      background-image:
+        linear-gradient(135deg, rgba(255, 255, 255, 0.92) 0%, rgba(233, 245, 239, 0.88) 55%, rgba(253, 236, 239, 0.85) 100%),
+        var(--bg-photo);
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+    }
+
+    .dz-ribbon {
+      height: 5px;
+      width: 100%;
+      background: linear-gradient(90deg, var(--dz-green) 0% 34%, var(--dz-white) 34% 66%, var(--dz-red) 66% 100%);
+    }
+
+    .qv-top-bar {
+      position: sticky;
+      top: 0;
+      z-index: 999;
+      background: rgba(255, 255, 255, 0.97);
+      backdrop-filter: blur(8px);
+      border-bottom: 2px solid var(--dz-green);
+      box-shadow: 0 4px 18px rgba(0, 71, 37, 0.08);
+    }
+
+    .qv-top-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 10px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .qv-brand-badge {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .dz-flag {
+      width: 34px;
+      height: 22px;
+      border-radius: 3px;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.22);
+      flex-shrink: 0;
+      border: 1px solid rgba(15, 23, 42, 0.14);
+    }
+
+    .qv-brand-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.2;
+    }
+
+    .qv-brand-title {
+      font-weight: 800;
+      font-size: 0.98rem;
+      color: var(--dz-green-dark);
+    }
+
+    .qv-brand-sub {
+      font-size: 0.78rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .qv-controls-right {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .qv-lang-switch,
+    .qv-mentor-actions,
+    .qv-mentor-footer,
+    .qv-chips {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .qv-lang-btn {
+      border: 1px solid var(--border);
+      background: var(--dz-white);
+      color: var(--ink);
+      padding: 6px 11px;
+      border-radius: 6px;
+      font-weight: 700;
+      font-size: 0.82rem;
+      cursor: pointer;
+    }
+
+    .qv-lang-btn.active {
+      background: var(--dz-green);
+      color: var(--dz-white);
+      border-color: var(--dz-green);
+    }
+
+    .qv-btn {
+      display: inline-block;
+      border-radius: 7px;
+      padding: 8px 14px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      border: 1px solid transparent;
+    }
+
+    .qv-btn-primary {
+      background: var(--dz-green);
+      color: var(--dz-white);
+    }
+
+    .qv-btn-accent {
+      background: var(--dz-red);
+      color: var(--dz-white);
+    }
+
+    .qv-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .qv-mentor-panel {
+      max-width: 1180px;
+      margin: 0 auto 14px;
+      padding: 18px;
+      border: 1px solid rgba(0, 98, 51, 0.25);
+      border-top: 4px solid var(--dz-red);
+      border-radius: 12px;
+      background: var(--dz-white);
+      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.08);
+    }
+
+    .qv-mentor-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .qv-mentor-title {
+      margin: 0 0 4px;
+      font-size: 1.1rem;
+      color: var(--dz-green-dark);
+    }
+
+    .qv-mentor-subtitle {
+      margin: 0;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .qv-close-btn {
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      font-size: 1rem;
+      cursor: pointer;
+      padding: 4px 10px;
+      color: var(--ink);
+    }
+
+    .qv-chip {
+      border: 1px solid #bbf7d0;
+      background: var(--dz-green-soft);
+      color: var(--dz-green-dark);
+      border-radius: 999px;
+      padding: 5px 11px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .qv-mentor-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      margin: 12px 0;
+    }
+
+    .qv-field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 0.86rem;
+      font-weight: 700;
+    }
+
+    .qv-field-full {
+      grid-column: 1 / -1;
+    }
+
+    .qv-field input,
+    .qv-field select,
+    .qv-field textarea {
+      padding: 9px 11px;
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      background: var(--dz-white);
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 400;
+      color: var(--ink);
+    }
+
+    .qv-output-box {
+      margin-top: 14px;
+      padding: 14px;
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--dz-green);
+      border-radius: 8px;
+      white-space: pre-wrap;
+      font-size: 0.88rem;
+      line-height: 1.5;
+    }
+
+    [dir="rtl"] .qv-output-box {
+      border-left: 1px solid var(--border);
+      border-right: 4px solid var(--dz-green);
+    }
+
+    .qv-status {
+      font-size: 0.85rem;
+      color: var(--dz-green-dark);
+      font-weight: 700;
+    }
+
+    .qv-main {
+      max-width: 1180px;
+      margin: 22px auto 40px;
+      padding: 0 16px;
+    }
+
+    .qv-hero {
+      background: var(--surface);
+      border: 1px solid rgba(0, 98, 51, 0.18);
+      border-radius: 16px;
+      padding: 24px;
+      display: grid;
+      grid-template-columns: 1.25fr 0.95fr;
+      gap: 22px;
+      align-items: center;
+      box-shadow: 0 12px 30px rgba(15, 23, 42, 0.06);
+    }
+
+    @media (max-width: 860px) {
+      .qv-hero {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .qv-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--dz-red-soft);
+      color: var(--dz-red);
+      border: 1px solid rgba(210, 16, 52, 0.22);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .qv-hero h1 {
+      margin: 0 0 10px;
+      font-size: 1.65rem;
+      color: var(--dz-green-dark);
+      line-height: 1.25;
+    }
+
+    .qv-hero p {
+      margin: 0 0 14px;
+      color: var(--muted);
+      line-height: 1.55;
+      font-size: 0.96rem;
+    }
+
+    .qv-faculty-frame {
+      border-radius: 12px;
+      overflow: hidden;
+      border: 2px solid rgba(0, 98, 51, 0.22);
+      background: var(--dz-white);
+    }
+
+    .qv-faculty-frame img {
+      display: block;
+      width: 100%;
+      height: 230px;
+      object-fit: cover;
+    }
+
+    .qv-faculty-caption {
+      padding: 10px 14px;
+      background: var(--dz-green-soft);
+      color: var(--dz-green-dark);
+      font-size: 0.84rem;
+      font-weight: 700;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .qv-grid-3 {
+      margin-top: 22px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+    }
+
+    .qv-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--dz-green);
+      border-radius: 12px;
+      padding: 18px;
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.04);
+    }
+
+    .qv-card:nth-child(2) {
+      border-top-color: var(--dz-red);
+    }
+
+    .qv-card h2 {
+      margin: 0 0 8px;
+      font-size: 1.05rem;
+      color: var(--ink);
+    }
+
+    .qv-card p {
+      margin: 0;
+      font-size: 0.9rem;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+  </style>
+</head>
+<body>
+  <div class="dz-ribbon" aria-hidden="true"></div>
+
+  <div id="qv-top-bar" class="qv-top-bar">
+    <div class="qv-top-inner">
+      <div class="qv-brand-badge">
+        <svg class="dz-flag" viewBox="0 0 900 600" role="img" aria-label="Drapeau algérien">
+          <rect width="450" height="600" x="0" y="0" fill="#006233" />
+          <rect width="450" height="600" x="450" y="0" fill="#FFFFFF" />
+          <circle cx="485" cy="300" r="150" fill="#D21034" />
+          <circle cx="515" cy="300" r="120" fill="#FFFFFF" />
+          <polygon points="540,300 455,272 507,344 507,256 455,328" fill="#D21034" />
+        </svg>
+        <div class="qv-brand-text">
+          <span class="qv-brand-title" data-i18n="brand_title">Quill &amp; Venture — Annaba</span>
+          <span class="qv-brand-sub" data-i18n="brand_sub">Faculté des Lettres et des Langues • Arrêté 1275</span>
+        </div>
+      </div>
+
+      <div class="qv-controls-right">
+        <div class="qv-lang-switch" role="group" aria-label="Language switcher">
+          <button type="button" class="qv-lang-btn" data-lang="ar">AR</button>
+          <button type="button" class="qv-lang-btn active" data-lang="fr">FR</button>
+          <button type="button" class="qv-lang-btn" data-lang="en">EN</button>
+          <button type="button" class="qv-lang-btn" data-lang="it">IT</button>
+        </div>
+
+        <div class="qv-mentor-actions">
+          <button type="button" id="qv-toggle-mentor" class="qv-btn qv-btn-primary">
+            <span data-i18n="mentor_btn">Mentor IA</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <section id="qv-mentor-panel" class="qv-mentor-panel" hidden>
+      <div class="qv-mentor-header">
+        <div>
+          <h2 class="qv-mentor-title" data-i18n="mentor_title">
+            Mentor IA Entrepreneurial — Lettres, Langues, Culture &amp; Arts
+          </h2>
+          <p class="qv-mentor-subtitle" data-i18n="mentor_subtitle">
+            Idée de startup, faisabilité, rentabilité, risques et perspectives (Arrêté 1275) — en arabe, français, anglais ou italien.
+          </p>
+        </div>
+        <button type="button" id="qv-close-mentor" class="qv-close-btn" aria-label="Close">✕</button>
+      </div>
+
+      <div class="qv-chips" aria-label="Exemples de thématiques">
+        <button type="button" class="qv-chip" data-preset="idea" data-i18n="preset_idea">💡 Trouver une idée</button>
+        <button type="button" class="qv-chip" data-preset="feasibility" data-i18n="preset_feasibility">🧭 Faisabilité &amp; 1275</button>
+        <button type="button" class="qv-chip" data-preset="profitability" data-i18n="preset_profitability">📈 Modèle &amp; rentabilité</button>
+        <button type="button" class="qv-chip" data-preset="risks" data-i18n="preset_risks">⚠️ Risques &amp; avenir</button>
+      </div>
+
+      <div class="qv-mentor-grid">
+        <label class="qv-field">
+          <span data-i18n="label_domain">Domaine (Langues, Littérature, Culture, Art, Théâtre)</span>
+          <select id="qv-domain">
+            <option value="langues" data-i18n="dom_langues">Langues, traduction &amp; didactique</option>
+            <option value="litterature" data-i18n="dom_litterature">Littérature, édition &amp; narration numérique</option>
+            <option value="culture" data-i18n="dom_culture">Culture, patrimoine &amp; tourisme culturel</option>
+            <option value="art_theatre" data-i18n="dom_art_theatre">Art, théâtre, scène &amp; création</option>
+          </select>
+        </label>
+
+        <label class="qv-field">
+          <span data-i18n="label_focus">Axe d'étude prioritaire</span>
+          <select id="qv-focus">
+            <option value="all" data-i18n="focus_all">Vision complète (Idée, Faisabilité, Rentabilité, Risques, Avenir)</option>
+            <option value="idea" data-i18n="focus_idea">Recherche et maturation d'idée de startup</option>
+            <option value="feasibility" data-i18n="focus_feasibility">Faisabilité académique &amp; terrain (Arrêté 1275)</option>
+            <option value="profitability" data-i18n="focus_profitability">Rentabilité, valeur et débouchés</option>
+            <option value="risks" data-i18n="focus_risks">Risques, limites et intérêts futurs</option>
+          </select>
+        </label>
+
+        <label class="qv-field qv-field-full">
+          <span data-i18n="label_project">Votre projet, question ou profil (étudiant / enseignant)</span>
+          <textarea id="qv-project" rows="2"></textarea>
+        </label>
+      </div>
+
+      <div class="qv-mentor-footer">
+        <button type="button" id="qv-analyze-btn" class="qv-btn qv-btn-primary">
+          <span data-i18n="btn_analyze">Analyser avec le Mentor IA</span>
+        </button>
+        <button type="button" id="qv-copy-btn" class="qv-btn qv-btn-accent" disabled>
+          <span data-i18n="btn_copy">Copier l'analyse / le brief</span>
+        </button>
+        <span id="qv-status" class="qv-status" role="status"></span>
+      </div>
+
+      <div id="qv-mentor-output" class="qv-output-box" hidden></div>
+    </section>
+  </div>
+
   <main class="qv-main">
     <section class="qv-hero">
       <div>
@@ -54,11 +528,9 @@
       </article>
     </section>
   </main>
+
   <script>
   (function () {
-    // Renseignez ici vos liens d'images si vous souhaitez afficher vos propres photos :
-    // Exemple : const BG_IMAGE_URL = "https://.../arriere-plan.jpg";
-    // Exemple : const FACULTY_IMAGE_URL = "https://.../faculte-annaba.jpg";
     const BG_IMAGE_URL = "";
     const FACULTY_IMAGE_URL = "";
 
