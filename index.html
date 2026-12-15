@@ -104,4 +104,774 @@
         </div>
         <div>
           <div class="flex items-center gap-2">
-            <h1 class="font-serif font-bold text-lg sm:text
+            <h1 class="font-serif font-bold text-lg sm:text-xl text-[#006233] tracking-tight">Quill & Venture</h1>
+            <span class="text-amber-500">✦</span>
+            <span class="font-arabic font-bold text-lg text-[#006233]">الريشة والمبادرة</span>
+          </div>
+          <p id="nav-subtitle" class="text-xs text-slate-600 font-medium">
+            Domaine Lettres et Langues Étrangères • UBMA Annaba
+          </p>
+        </div>
+      </div>
+
+      <!-- Sélecteur de langues : Français, العربية, English, Italiano -->
+      <div class="flex items-center bg-emerald-50/90 p-1 rounded-full border border-amber-300/80 shadow-inner">
+        <button onclick="setLanguage('fr')" id="btn-fr" class="lang-btn px-3 py-1 rounded-full text-xs font-bold transition-all bg-[#006233] text-white shadow">Français</button>
+        <button onclick="setLanguage('ar')" id="btn-ar" class="lang-btn px-3 py-1 rounded-full text-xs font-bold transition-all text-emerald-900 hover:bg-emerald-100 font-arabic">العربية</button>
+        <button onclick="setLanguage('en')" id="btn-en" class="lang-btn px-3 py-1 rounded-full text-xs font-bold transition-all text-emerald-900 hover:bg-emerald-100">English</button>
+        <button onclick="setLanguage('it')" id="btn-it" class="lang-btn px-3 py-1 rounded-full text-xs font-bold transition-all text-emerald-900 hover:bg-emerald-100">Italiano</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Section Hero -->
+  <section class="hero-pattern relative overflow-hidden border-b border-amber-200/60">
+    <!-- Halo doré décoratif -->
+    <div class="absolute -top-24 -right-24 w-96 h-96 bg-amber-300/20 rounded-full blur-3xl pointer-events-none"></div>
+    <div class="absolute bottom-0 -left-24 w-80 h-80 bg-emerald-400/20 rounded-full blur-3xl pointer-events-none"></div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-16 relative z-10">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+        
+        <!-- Colonne Texte -->
+        <div class="lg:col-span-7 space-y-6">
+          <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-white border border-amber-300 shadow-sm">
+            <!-- Petit emblème couleurs algériennes -->
+            <span class="flex items-center gap-1">
+              <span class="w-2.5 h-2.5 rounded-full bg-[#006233]"></span>
+              <span class="w-2.5 h-2.5 rounded-full bg-white border border-slate-300"></span>
+              <span class="w-2.5 h-2.5 rounded-full bg-[#d21034]"></span>
+            </span>
+            <span id="hero-badge" class="text-xs font-bold uppercase tracking-wider text-[#006233]">
+              Université Badji-Mokhtar Annaba • Promotion Startup 2027
+            </span>
+          </div>
+
+          <h2 id="hero-title" class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-slate-900 leading-tight">
+            Transformez vos <span class="text-[#006233]">Lettres</span> et vos <span class="gold-gradient-text">Langues</span> en Startup Innovante
+          </h2>
+
+          <p id="hero-institution" class="text-sm sm:text-base font-semibold text-emerald-800 bg-emerald-100/70 border-l-4 border-[#d4af37] px-4 py-2.5 rounded-r-lg">
+            Domaine Lettres et Langues Étrangères — Faculté des Lettres et Langues, Université Badji-Mokhtar Annaba
+          </p>
+
+          <p id="hero-desc" class="text-slate-600 text-base sm:text-lg leading-relaxed">
+            Dans le cadre de l’<strong>Arrêté Ministériel 1275</strong> (Un diplôme – Une Startup), votre maîtrise de l’arabe, du français, de l’anglais, de l’italien, de la traduction et de la culture est un levier économique majeur. Rejoignez la cohorte <strong>Startup 2027</strong> !
+          </p>
+
+          <!-- Boutons d'action principaux (Padlet + Banque de données + Idées) -->
+          <div class="flex flex-wrap gap-3.5 pt-2">
+            <a href="https://padlet.com/khadija_belfarhi/projets-start-up-1275-75n1l84dv3yumu36" target="_blank" rel="noopener noreferrer"
+               class="magic-shimmer inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-[#006233] hover:bg-emerald-800 text-white font-bold text-sm shadow-lg shadow-emerald-900/20 border border-amber-400 transition-all">
+              <span>📌</span>
+              <span id="cta-padlet">Espace Padlet Projets 1275</span>
+            </a>
+
+            <a href="https://idea-bank-ubma.vercel.app/" target="_blank" rel="noopener noreferrer"
+               class="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-white hover:bg-amber-50 text-[#006233] font-bold text-sm shadow-md border-2 border-[#d4af37] transition-all">
+              <span>💡</span>
+              <span id="cta-bank">Banque de Données d'Idées UBMA</span>
+            </a>
+
+            <a href="#idees"
+               class="inline-flex items-center gap-2 px-5 py-3.5 rounded-xl bg-emerald-100/80 hover:bg-emerald-200/80 text-emerald-950 font-semibold text-sm transition-all">
+              <span>✨</span>
+              <span id="cta-explore">Explorer les Sujets 2027</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Colonne Image Officielle de la Faculté -->
+        <div class="lg:col-span-5">
+          <div class="gold-border rounded-2xl p-2.5 shadow-xl bg-white relative">
+            <div class="relative rounded-xl overflow-hidden aspect-[4/3] bg-emerald-950">
+              <!-- IMPORTANT : Placez l'image de la faculté dans le même dossier sous le nom faculte.jpg -->
+              <img src="faculte.jpg" 
+                   onerror="this.src='https://images.unsplash.com/photo-1541339907198-e08756dedf3f?auto=format&fit=crop&w=1000&q=80'"
+                   alt="Faculté des Lettres et Langues - Université Badji-Mokhtar Annaba" 
+                   class="w-full h-full object-cover" />
+              <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/15 to-transparent"></div>
+              <div class="absolute bottom-3 left-3 right-3 text-white">
+                <span class="inline-block px-2.5 py-0.5 rounded bg-[#006233]/90 border border-amber-300 text-[11px] font-bold uppercase tracking-wider mb-1">
+                  UBMA • Annaba
+                </span>
+                <p id="photo-caption" class="text-sm font-bold leading-snug">
+                  Faculté des Lettres et Langues — Domaine Lettres et Langues Étrangères
+                </p>
+              </div>
+            </div>
+            <!-- Ruban décoratif doré -->
+            <div class="mt-2.5 px-2 py-1.5 rounded-lg bg-emerald-50 flex items-center justify-between text-xs font-semibold text-[#006233]">
+              <span>🇩🇿 Arabe • Français • English • Italiano</span>
+              <span class="text-amber-700 font-bold">1275 • 2027</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 1 : Comprendre l'Arrêté Ministériel 1275 -->
+  <section id="arrete-1275" class="py-14 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center max-w-3xl mx-auto mb-12">
+      <span class="text-xs font-bold uppercase tracking-widest text-amber-700 bg-amber-100/80 px-3 py-1 rounded-full border border-amber-300">
+        Cadre Réglementaire & Opportunité
+      </span>
+      <h3 id="sec1-title" class="mt-3 text-2xl sm:text-3xl font-extrabold text-[#006233]">
+        Pourquoi choisir le dispositif « Arrêté 1275 » en 2027 ?
+      </h3>
+      <p id="sec1-subtitle" class="mt-2 text-slate-600 text-sm sm:text-base">
+        L’Arrêté Ministériel n° 1275 permet aux étudiants de Licence et de Master de remplacer le mémoire classique par un projet entrepreneurial innovant, accompagné par des enseignants et des experts.
+      </p>
+    </div>
+
+    <!-- 4 Avantages Clés -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-12">
+      <div class="gold-border rounded-2xl p-6 card-hover">
+        <div class="w-12 h-12 rounded-xl bg-emerald-100 text-[#006233] flex items-center justify-center text-2xl mb-4 border border-amber-300">🎓</div>
+        <h4 id="adv1-title" class="font-bold text-lg text-slate-900 mb-2">Double Valorisation</h4>
+        <p id="adv1-desc" class="text-sm text-slate-600 leading-relaxed">
+          Obtenez votre diplôme universitaire (Licence ou Master) tout en créant votre propre entreprise ou brevet logiciel/éditorial.
+        </p>
+      </div>
+
+      <div class="gold-border rounded-2xl p-6 card-hover">
+        <div class="w-12 h-12 rounded-xl bg-emerald-100 text-[#006233] flex items-center justify-center text-2xl mb-4 border border-amber-300">🤝</div>
+        <h4 id="adv2-title" class="font-bold text-lg text-slate-900 mb-2">Équipe Pluridisciplinaire</h4>
+        <p id="adv2-desc" class="text-sm text-slate-600 leading-relaxed">
+          Constituez une équipe de 2 à 6 étudiants (entre départements de langues ou en binôme avec l’informatique et la gestion).
+        </p>
+      </div>
+
+      <div class="gold-border rounded-2xl p-6 card-hover">
+        <div class="w-12 h-12 rounded-xl bg-emerald-100 text-[#006233] flex items-center justify-center text-2xl mb-4 border border-amber-300">🏛️</div>
+        <h4 id="adv3-title" class="font-bold text-lg text-slate-900 mb-2">Accompagnement & Label</h4>
+        <p id="adv3-desc" class="text-sm text-slate-600 leading-relaxed">
+          Encadrement dédié par les enseignantes de votre faculté, accès à l’incubateur UBMA et obtention du « Label Projet Innovant ».
+        </p>
+      </div>
+
+      <div class="gold-border rounded-2xl p-6 card-hover">
+        <div class="w-12 h-12 rounded-xl bg-emerald-100 text-[#006233] flex items-center justify-center text-2xl mb-4 border border-amber-300">🚀</div>
+        <h4 id="adv4-title" class="font-bold text-lg text-slate-900 mb-2">Financement & Marché</h4>
+        <p id="adv4-desc" class="text-sm text-slate-600 leading-relaxed">
+          Accès privilégié aux fonds de financement (ASF, ANADE), espaces de coworking et exonérations fiscales pour jeunes startups.
+        </p>
+      </div>
+    </div>
+
+    <!-- Feuille de route en 5 étapes -->
+    <div class="bg-gradient-to-r from-[#006233] via-emerald-800 to-[#006233] rounded-3xl p-6 sm:p-8 text-white shadow-xl border-2 border-[#d4af37]">
+      <h4 id="roadmap-title" class="text-xl font-bold text-amber-200 mb-6 flex items-center gap-2">
+        <span>✨</span> Feuille de Route Étudiant : De l'Idée à la Soutenance Startup 2027
+      </h4>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+        <div class="bg-white/10 backdrop-blur-sm rounded-xl p-4 border border-amber-300/40">
+          <span class="inline-block px-2.5 py-0.5 rounded-full bg-amber-400 text-emerald-950 font-extrabold text-xs mb-2">Étape 1</span>
+          <h5 class="font-bold text-sm mb-1">Exploration</h5>
+          <p class="text-xs text-emerald-100">Consultez la Banque d’Idées UBMA et identifiez un besoin réel lié aux langues ou à la culture.</p>
+        </div>
+        <div class="bg-white/10 backdrop-blur-sm rounded-xl p-4 border border-amber-300/40">
+          <span class="inline-block px-2.5 py-0.5 rounded-full bg-amber-400 text-emerald-950 font-extrabold text-xs mb-2">Étape 2</span>
+          <h5 class="font-bold text-sm mb-1">Équipe & Mentore</h5>
+          <p class="text-xs text-emerald-100">Formez votre groupe et contactez l’une des 10 enseignantes référentes de la faculté.</p>
+        </div>
+        <div class="bg-white/10 backdrop-blur-sm rounded-xl p-4 border border-amber-300/40">
+          <span class="inline-block px-2.5 py-0.5 rounded-full bg-amber-400 text-emerald-950 font-extrabold text-xs mb-2">Étape 3</span>
+          <h5 class="font-bold text-sm mb-1">Dépôt sur Padlet</h5>
+          <p class="text-xs text-emerald-100">Publiez votre fiche-projet sur le mur Padlet 1275 de la faculté pour validation.</p>
+        </div>
+        <div class="bg-white/10 backdrop-blur-sm rounded-xl p-4 border border-amber-300/40">
+          <span class="inline-block px-2.5 py-0.5 rounded-full bg-amber-400 text-emerald-950 font-extrabold text-xs mb-2">Étape 4</span>
+          <h5 class="font-bold text-sm mb-1">Prototypage (MVP)</h5>
+          <p class="text-xs text-emerald-100">Concevez votre maquette (application, plateforme, corpus, service) avec l'incubateur.</p>
+        </div>
+        <div class="bg-white/10 backdrop-blur-sm rounded-xl p-4 border border-amber-300/40">
+          <span class="inline-block px-2.5 py-0.5 rounded-full bg-amber-400 text-emerald-950 font-extrabold text-xs mb-2">Étape 5</span>
+          <h5 class="font-bold text-sm mb-1">Soutenance & Label</h5>
+          <p class="text-xs text-emerald-100">Présentez votre Business Model Canvas devant le jury mixte (académique & économique).</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 2 : Sujets Innovants de Startups (Culture, Langues, Tutorat, Traduction, Littérature) -->
+  <section id="idees" class="py-14 bg-emerald-50/60 border-y border-amber-200/70">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-widest text-[#006233] bg-white px-3 py-1 rounded-full border border-amber-300">
+            Catalogue d'Inspiration 2027
+          </span>
+          <h3 id="sec2-title" class="mt-3 text-2xl sm:text-3xl font-extrabold text-slate-900">
+            Idées de Startups pour les Lettres et Langues Étrangères
+          </h3>
+          <p id="sec2-subtitle" class="mt-1 text-slate-600 text-sm sm:text-base">
+            Filtrez par domaine d'expertise et cliquez sur une idée pour préparer votre inscription.
+          </p>
+        </div>
+
+        <a href="https://idea-bank-ubma.vercel.app/" target="_blank" rel="noopener noreferrer"
+           class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white text-[#006233] font-bold text-xs sm:text-sm border border-[#d4af37] shadow-sm hover:bg-amber-50 transition">
+          <span>🗄️</span>
+          <span>Ouvrir la Banque de Données Complète (UBMA) ↗</span>
+        </a>
+      </div>
+
+      <!-- Filtres par catégorie -->
+      <div class="flex flex-wrap gap-2 mb-8">
+        <button onclick="filterIdeas('all')" class="filter-btn active px-4 py-2 rounded-full text-xs font-bold bg-[#006233] text-white shadow-sm transition">Tous les domaines</button>
+        <button onclick="filterIdeas('langues')" class="filter-btn px-4 py-2 rounded-full text-xs font-bold bg-white text-emerald-900 border border-emerald-200 hover:border-amber-400 transition">🗣️ Langues & EdTech</button>
+        <button onclick="filterIdeas('traduction')" class="filter-btn px-4 py-2 rounded-full text-xs font-bold bg-white text-emerald-900 border border-emerald-200 hover:border-amber-400 transition">🌐 Traduction & Localisation</button>
+        <button onclick="filterIdeas('tutorat')" class="filter-btn px-4 py-2 rounded-full text-xs font-bold bg-white text-emerald-900 border border-emerald-200 hover:border-amber-400 transition">👩‍🏫 Tutorat & Accompagnement</button>
+        <button onclick="filterIdeas('culture')" class="filter-btn px-4 py-2 rounded-full text-xs font-bold bg-white text-emerald-900 border border-emerald-200 hover:border-amber-400 transition">🏛️ Culture & Tourisme</button>
+        <button onclick="filterIdeas('litterature')" class="filter-btn px-4 py-2 rounded-full text-xs font-bold bg-white text-emerald-900 border border-emerald-200 hover:border-amber-400 transition">📚 Littérature & Édition</button>
+      </div>
+
+      <!-- Grille des 9 projets innovants -->
+      <div id="ideas-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        
+        <!-- Carte 1 : Langues -->
+        <div class="idea-card gold-border rounded-2xl p-6 flex flex-col justify-between card-hover" data-category="langues">
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <span class="px-2.5 py-1 rounded-md bg-emerald-100 text-[#006233] text-xs font-bold">🗣️ Langues & IA</span>
+              <span class="text-xs font-semibold text-amber-700">AR • FR • EN • IT</span>
+            </div>
+            <h4 class="font-bold text-lg text-slate-900 mb-2">Dardja-Bridge & ESP Pro</h4>
+            <p class="text-sm text-slate-600 leading-relaxed mb-4">
+              Application mobile d’apprentissage des langues de spécialité (médical, juridique, affaires, tourisme) intégrant le dialecte algérien d’Annaba et l’arabe standard pour expatriés et professionnels.
+            </p>
+          </div>
+          <button onclick="selectTopic('Dardja-Bridge & ESP Pro')" class="w-full py-2.5 rounded-xl bg-emerald-50 hover:bg-[#006233] text-[#006233] hover:text-white font-bold text-xs border border-amber-300 transition">
+            Choisir ce sujet pour mon équipe →
+          </button>
+        </div>
+
+        <!-- Carte 2 : Traduction -->
+        <div class="idea-card gold-border rounded-2xl p-6 flex flex-col justify-between card-hover" data-category="traduction">
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <span class="px-2.5 py-1 rounded-md bg-emerald-100 text-[#006233] text-xs font-bold">🌐 Traduction</span>
+              <span class="text-xs font-semibold text-amber-700">Quadri-lingue</span>
+            </div>
+            <h4 class="font-bold text-lg text-slate-900 mb-2">MaghrebLoc — Agence de Localisation</h4>
+            <p class="text-sm text-slate-600 leading-relaxed mb-4">
+              Plateforme de traduction audiovisuelle (sous-titrage, doublage culturel) et localisation de sites e-commerce et jeux vidéo en arabe, français, anglais et italien.
+            </p>
+          </div>
+          <button onclick="selectTopic('MaghrebLoc — Agence de Localisation')" class="w-full py-2.5 rounded-xl bg-emerald-50 hover:bg-[#006233] text-[#006233] hover:text-white font-bold text-xs border border-amber-300 transition">
+            Choisir ce sujet pour mon équipe →
+          </button>
+        </div>
+
+        <!-- Carte 3 : Tutorat -->
+        <div class="idea-card gold-border rounded-2xl p-6 flex flex-col justify-between card-hover" data-category="tutorat">
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <span class="px-2.5 py-1 rounded-md bg-emerald-100 text-[#006233] text-xs font-bold">👩‍🏫 Tutorat</span>
+              <span class="text-xs font-semibold text-amber-700">EdTech</span>
+            </div>
+            <h4 class="font-bold text-lg text-slate-900 mb-2">MentoraLingua — Tutorat à la Demande</h4>
+            <p class="text-sm text-slate-600 leading-relaxed mb-4">
+              Mise en relation entre étudiants certifiés de la faculté et élèves du primaire/lycée ou candidats aux tests (IELTS, TCF, CELI) via des micro-sessions de coaching linguistique.
+            </p>
+          </div>
+          <button onclick="selectTopic('MentoraLingua — Tutorat à la Demande')" class="w-full py-2.5 rounded-xl bg-emerald-50 hover:bg-[#006233] text-[#006233] hover:text-white font-bold text-xs border border-amber-300 transition">
+            Choisir ce sujet pour mon équipe →
+          </button>
+        </div>
+
+        <!-- Carte 4 : Culture -->
+        <div class="idea-card gold-border rounded-2xl p-6 flex flex-col justify-between card-hover" data-category="culture">
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <span class="px-2.5 py-1 rounded-md bg-emerald-100 text-[#006233] text-xs font-bold">🏛️ Culture & Patrimoine</span>
+              <span class="text-xs font-semibold text-amber-700">Hippone / Annaba</span>
+            </div>
+            <h4 class="font-bold text-lg text-slate-900 mb-2">HippoGuide — Audioguides Immersifs</h4>
+            <p class="text-sm text-slate-600 leading-relaxed mb-4">
+              Parcours culturels géolocalisés et capsules audio multilingues (AR/FR/EN/IT) valorisant les ruines d’Hippone, Saint-Augustin, la Seybouse et le patrimoine artisanal d’Annaba.
+            </p>
+          </div>
+          <button onclick="selectTopic('HippoGuide — Audioguides Immersifs')" class="w-full py-2.5 rounded-xl bg-emerald-50 hover:bg-[#006233] text-[#006233] hover:text-white font-bold text-xs border border-amber-300 transition">
+            Choisir ce sujet pour mon équipe →
+          </button>
+        </div>
+
+        <!-- Carte 5 : Littérature -->
+        <div class="idea-card gold-border rounded-2xl p-6 flex flex-col justify-between card-hover" data-category="litterature">
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <span class="px-2.5 py-1 rounded-md bg-emerald-100 text-[#006233] text-xs font-bold">📚 Littérature</span>
+              <span class="text-xs font-semibold text-amber-700">Édition Numérique</span>
+            </div>
+            <h4 class="font-bold text-lg text-slate-900 mb-2">NumidiaVoix — Livres Audio & Podcasts</h4>
+            <p class="text-sm text-slate-600 leading-relaxed mb-4">
+              Studio d’adaptation sonore et d’édition numérique d’œuvres littéraires algériennes et méditerranéennes, avec résumés pédagogiques et dictionnaires contextuels intégrés.
+            </p>
+          </div>
+          <button onclick="selectTopic('NumidiaVoix — Livres Audio & Podcasts')" class="w-full py-2.5 rounded-xl bg-emerald-50 hover:bg-[#006233] text-[#006233] hover:text-white font-bold text-xs border border-amber-300 transition">
+            Choisir ce sujet pour mon équipe →
+          </button>
+        </div>
+
+        <!-- Carte 6 : Traduction & Terminologie -->
+        <div class="idea-card gold-border rounded-2xl p-6 flex flex-col justify-between card-hover" data-category="traduction">
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <span class="px-2.5 py-1 rounded-md bg-emerald-100 text-[#006233] text-xs font-bold">🌐 Terminologie</span>
+              <span class="text-xs font-semibold text-amber-700">B2B / Export</span>
+            </div>
+            <h4 class="font-bold text-lg text-slate-900 mb-2">TermiDZ — Lexique & Export Algérie</h4>
+            <p class="text-sm text-slate-600 leading-relaxed mb-4">
+              Base terminologique spécialisée et service de rédaction commerciale multilingue accompagnant les PME algériennes dans l’exportation vers l’Europe (Italie, France, UK) et le monde arabe.
+            </p>
+          </div>
+          <button onclick="selectTopic('TermiDZ — Lexique & Export Algérie')" class="w-full py-2.5 rounded-xl bg-emerald-50 hover:bg-[#006233] text-[#006233] hover:text-white font-bold text-xs border border-amber-300 transition">
+            Choisir ce sujet pour mon équipe →
+          </button>
+        </div>
+
+        <!-- Carte 7 : Tutorat Académique -->
+        <div class="idea-card gold-border rounded-2xl p-6 flex flex-col justify-between card-hover" data-category="tutorat">
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <span class="px-2.5 py-1 rounded-md bg-emerald-100 text-[#006233] text-xs font-bold">👩‍🏫 Tutorat & Rédaction</span>
+              <span class="text-xs font-semibold text-amber-700">Académique</span>
+            </div>
+            <h4 class="font-bold text-lg text-slate-900 mb-2">PlumeAcad — Clinique d'Écriture</h4>
+            <p class="text-sm text-slate-600 leading-relaxed mb-4">
+              Plateforme d’accompagnement méthodologique, de révision stylistique et de préparation à la prise de parole en public pour chercheurs, doctorants et cadres d'entreprises.
+            </p>
+          </div>
+          <button onclick="selectTopic('PlumeAcad — Clinique d\'Écriture')" class="w-full py-2.5 rounded-xl bg-emerald-50 hover:bg-[#006233] text-[#006233] hover:text-white font-bold text-xs border border-amber-300 transition">
+            Choisir ce sujet pour mon équipe →
+          </button>
+        </div>
+
+        <!-- Carte 8 : Culture & Arts -->
+        <div class="idea-card gold-border rounded-2xl p-6 flex flex-col justify-between card-hover" data-category="culture">
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <span class="px-2.5 py-1 rounded-md bg-emerald-100 text-[#006233] text-xs font-bold">🎭 Culture & Théâtre</span>
+              <span class="text-xs font-semibold text-amber-700">Jeunesse</span>
+            </div>
+            <h4 class="font-bold text-lg text-slate-900 mb-2">ScèneLangues — Théâtre Éducatif</h4>
+            <p class="text-sm text-slate-600 leading-relaxed mb-4">
+              Création de kits pédagogiques théâtraux et ateliers d’expression scénique en langues étrangères pour écoles privées, instituts culturels et centres de vacances.
+            </p>
+          </div>
+          <button onclick="selectTopic('ScèneLangues — Théâtre Éducatif')" class="w-full py-2.5 rounded-xl bg-emerald-50 hover:bg-[#006233] text-[#006233] hover:text-white font-bold text-xs border border-amber-300 transition">
+            Choisir ce sujet pour mon équipe →
+          </button>
+        </div>
+
+        <!-- Carte 9 : Littérature & Jeunesse -->
+        <div class="idea-card gold-border rounded-2xl p-6 flex flex-col justify-between card-hover" data-category="litterature">
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <span class="px-2.5 py-1 rounded-md bg-emerald-100 text-[#006233] text-xs font-bold">📚 Contes & Jeunesse</span>
+              <span class="text-xs font-semibold text-amber-700">Bilingue</span>
+            </div>
+            <h4 class="font-bold text-lg text-slate-900 mb-2">HikayaBox — Contes Interactifs</h4>
+            <p class="text-sm text-slate-600 leading-relaxed mb-4">
+              Collection de contes illustrés bilingues inspirés du folklore algérien avec QR codes interactifs (prononciation native, jeux de vocabulaire et activités créatives pour enfants).
+            </p>
+          </div>
+          <button onclick="selectTopic('HikayaBox — Contes Interactifs')" class="w-full py-2.5 rounded-xl bg-emerald-50 hover:bg-[#006233] text-[#006233] hover:text-white font-bold text-xs border border-amber-300 transition">
+            Choisir ce sujet pour mon équipe →
+          </button>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 3 : Cellule d'Accompagnement & Préparation au Dépôt Padlet -->
+  <section class="py-14 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
+      
+      <!-- Colonne Gauche : Équipe d'enseignantes accompagnatrices -->
+      <div class="lg:col-span-6 space-y-6">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-widest text-amber-700 bg-amber-100 px-3 py-1 rounded-full border border-amber-300">
+            Mentorat Académique UBMA
+          </span>
+          <h3 id="team-title" class="mt-3 text-2xl sm:text-3xl font-extrabold text-[#006233]">
+            Les Enseignantes qui Vous Accompagnent
+          </h3>
+          <p id="team-desc" class="mt-2 text-sm text-slate-600">
+            Une équipe dédiée de la Faculté des Lettres et Langues vous guide dans la structuration scientifique, linguistique et entrepreneuriale de votre projet 1275.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div class="gold-border rounded-xl p-3.5 flex items-center gap-3 bg-white">
+            <span class="w-8 h-8 rounded-full bg-[#006233] text-amber-300 font-bold text-xs flex items-center justify-center shrink-0">KB</span>
+            <span class="font-bold text-sm text-slate-800">Khadija Belfarhi</span>
+          </div>
+          <div class="gold-border rounded-xl p-3.5 flex items-center gap-3 bg-white">
+            <span class="w-8 h-8 rounded-full bg-[#006233] text-amber-300 font-bold text-xs flex items-center justify-center shrink-0">MM</span>
+            <span class="font-bold text-sm text-slate-800">Mounira Mahachi</span>
+          </div>
+          <div class="gold-border rounded-xl p-3.5 flex items-center gap-3 bg-white">
+            <span class="w-8 h-8 rounded-full bg-[#006233] text-amber-300 font-bold text-xs flex items-center justify-center shrink-0">NA</span>
+            <span class="font-bold text-sm text-slate-800">Naziha Amarnia</span>
+          </div>
+          <div class="gold-border rounded-xl p-3.5 flex items-center gap-3 bg-white">
+            <span class="w-8 h-8 rounded-full bg-[#006233] text-amber-300 font-bold text-xs flex items-center justify-center shrink-0">NH</span>
+            <span class="font-bold text-sm text-slate-800">Nedjah Hana</span>
+          </div>
+          <div class="gold-border rounded-xl p-3.5 flex items-center gap-3 bg-white">
+            <span class="w-8 h-8 rounded-full bg-[#006233] text-amber-300 font-bold text-xs flex items-center justify-center shrink-0">OS</span>
+            <span class="font-bold text-sm text-slate-800">Ouided Sellem</span>
+          </div>
+          <div class="gold-border rounded-xl p-3.5 flex items-center gap-3 bg-white">
+            <span class="w-8 h-8 rounded-full bg-[#006233] text-amber-300 font-bold text-xs flex items-center justify-center shrink-0">MB</span>
+            <span class="font-bold text-sm text-slate-800">Meriem Boudouab</span>
+          </div>
+          <div class="gold-border rounded-xl p-3.5 flex items-center gap-3 bg-white">
+            <span class="w-8 h-8 rounded-full bg-[#006233] text-amber-300 font-bold text-xs flex items-center justify-center shrink-0">ML</span>
+            <span class="font-bold text-sm text-slate-800">Mouna Lahlah</span>
+          </div>
+          <div class="gold-border rounded-xl p-3.5 flex items-center gap-3 bg-white">
+            <span class="w-8 h-8 rounded-full bg-[#006233] text-amber-300 font-bold text-xs flex items-center justify-center shrink-0">NB</span>
+            <span class="font-bold text-sm text-slate-800">Nardjess Belhani</span>
+          </div>
+          <div class="gold-border rounded-xl p-3.5 flex items-center gap-3 bg-white">
+            <span class="w-8 h-8 rounded-full bg-[#006233] text-amber-300 font-bold text-xs flex items-center justify-center shrink-0">KB</span>
+            <span class="font-bold text-sm text-slate-800">Karima Boumaza</span>
+          </div>
+          <div class="gold-border rounded-xl p-3.5 flex items-center gap-3 bg-white">
+            <span class="w-8 h-8 rounded-full bg-[#006233] text-amber-300 font-bold text-xs flex items-center justify-center shrink-0">LN</span>
+            <span class="font-bold text-sm text-slate-800">Lakhdar Nour El Houda</span>
+          </div>
+        </div>
+
+        <!-- Encadré Contact Officiel -->
+        <div class="rounded-2xl bg-emerald-50 border-2 border-[#d4af37] p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <p class="text-xs font-bold uppercase text-amber-800">Contact & Coordination 1275</p>
+            <p class="text-sm font-bold text-[#006233] mt-0.5">khadidja.belfarhi@univ-annaba.dz</p>
+          </div>
+          <a href="mailto:khadidja.belfarhi@univ-annaba.dz?subject=Inscription%20Startup%202027%20-%20Arr%C3%AAt%C3%A9%201275"
+             class="px-4 py-2.5 rounded-xl bg-[#006233] text-white text-xs font-bold text-center hover:bg-emerald-800 transition shadow">
+            ✉️ Envoyer un Email
+          </a>
+        </div>
+      </div>
+
+      <!-- Colonne Droite : Générateur rapide de fiche projet pour Padlet -->
+      <div id="inscription" class="lg:col-span-6">
+        <div class="gold-border rounded-3xl p-6 sm:p-8 bg-white shadow-lg">
+          <div class="flex items-center justify-between mb-4">
+            <span class="text-xs font-bold uppercase tracking-wider text-[#006233] bg-emerald-100 px-3 py-1 rounded-full">
+              Assistant de Candidature 2027
+            </span>
+            <span class="text-amber-500 text-lg">✦</span>
+          </div>
+          
+          <h3 class="text-xl sm:text-2xl font-extrabold text-slate-900 mb-2">
+            Préparez votre Fiche-Projet pour Padlet
+          </h3>
+          <p class="text-xs sm:text-sm text-slate-600 mb-5">
+            Remplissez ces informations pour générer un texte structuré prêt à être collé sur le mur Padlet 1275 ou envoyé par email.
+          </p>
+
+          <form onsubmit="generatePitch(event)" class="space-y-4">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">Nom & Prénom (Chef d'équipe)</label>
+                <input type="text" id="student-name" required placeholder="Ex: Amira Benali"
+                       class="w-full px-3.5 py-2.5 rounded-xl border border-emerald-200 focus:border-[#006233] focus:outline-none text-sm" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">Département / Spécialité</label>
+                <select id="student-dept" class="w-full px-3.5 py-2.5 rounded-xl border border-emerald-200 focus:border-[#006233] focus:outline-none text-sm bg-white">
+                  <option value="Langue Anglaise">Langue Anglaise</option>
+                  <option value="Langue Française">Langue Française</option>
+                  <option value="Langue Italienne">Langue Italienne</option>
+                  <option value="Langue et Littérature Arabes">Langue et Littérature Arabes</option>
+                  <option value="Traduction">Traduction</option>
+                </select>
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Titre du Projet Startup</label>
+              <input type="text" id="project-title" required placeholder="Ex: HippoGuide — Audioguides Immersifs"
+                     class="w-full px-3.5 py-2.5 rounded-xl border border-emerald-200 focus:border-[#006233] focus:outline-none text-sm" />
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Problématique & Solution Innovante (2-3 phrases)</label>
+              <textarea id="project-pitch" rows="3" required placeholder="Décrivez le besoin identifié et la solution apportée par votre équipe..."
+                        class="w-full px-3.5 py-2.5 rounded-xl border border-emerald-200 focus:border-[#006233] focus:outline-none text-sm"></textarea>
+            </div>
+
+            <div class="flex flex-wrap gap-3 pt-1">
+              <button type="submit" class="flex-1 py-3 px-4 rounded-xl bg-[#006233] hover:bg-emerald-800 text-white font-bold text-xs sm:text-sm border border-amber-400 shadow transition">
+                ✨ Générer ma Fiche Padlet
+              </button>
+              <a href="https://padlet.com/khadija_belfarhi/projets-start-up-1275-75n1l84dv3yumu36" target="_blank" rel="noopener noreferrer"
+                 class="py-3 px-4 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-950 font-bold text-xs sm:text-sm border border-amber-400 transition">
+                Aller sur Padlet ↗
+              </a>
+            </div>
+          </form>
+
+          <!-- Zone de résultat généré -->
+          <div id="pitch-output-box" class="hidden mt-5 p-4 rounded-2xl bg-emerald-50 border border-amber-400">
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-xs font-bold text-[#006233]">✅ Fiche prête à copier sur Padlet :</span>
+              <button onclick="copyPitch()" id="copy-btn" class="text-xs font-bold px-2.5 py-1 rounded bg-[#006233] text-white hover:bg-emerald-800">
+                Copier le texte
+              </button>
+            </div>
+            <pre id="pitch-result" class="text-xs text-slate-800 whitespace-pre-wrap font-sans bg-white p-3 rounded-xl border border-emerald-200"></pre>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Pied de page -->
+  <footer class="bg-[#004d28] text-white border-t-4 border-[#d4af37]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+      <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+        <div>
+          <div class="flex items-center gap-2 text-lg font-serif font-bold text-amber-300">
+            <span>Quill & Venture</span>
+            <span>•</span>
+            <span class="font-arabic">الريشة والمبادرة</span>
+          </div>
+          <p class="text-sm text-emerald-100 mt-1">
+            Domaine Lettres et Langues Étrangères — Faculté des Lettres et Langues
+          </p>
+          <p class="text-xs text-emerald-200/80">
+            Université Badji-Mokhtar Annaba • Dispositif Startup 2027 (Arrêté Ministériel 1275)
+          </p>
+        </div>
+
+        <div class="flex flex-wrap gap-3 text-xs font-semibold">
+          <a href="https://padlet.com/khadija_belfarhi/projets-start-up-1275-75n1l84dv3yumu36" target="_blank" rel="noopener noreferrer"
+             class="px-3.5 py-2 rounded-lg bg-white/10 hover:bg-white/20 border border-amber-300/50 transition">
+            📌 Padlet Projets 1275
+          </a>
+          <a href="https://idea-bank-ubma.vercel.app/" target="_blank" rel="noopener noreferrer"
+             class="px-3.5 py-2 rounded-lg bg-white/10 hover:bg-white/20 border border-amber-300/50 transition">
+            💡 Banque d'Idées UBMA
+          </a>
+          <a href="mailto:khadidja.belfarhi@univ-annaba.dz"
+             class="px-3.5 py-2 rounded-lg bg-amber-400 text-emerald-950 font-bold hover:bg-amber-300 transition">
+            ✉️ khadidja.belfarhi@univ-annaba.dz
+          </a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Script Multilingue & Interactions -->
+  <script>
+    const translations = {
+      fr: {
+        dir: 'ltr',
+        navSubtitle: 'Domaine Lettres et Langues Étrangères • UBMA Annaba',
+        heroBadge: 'Université Badji-Mokhtar Annaba • Promotion Startup 2027',
+        heroTitle: 'Transformez vos <span class="text-[#006233]">Lettres</span> et vos <span class="gold-gradient-text">Langues</span> en Startup Innovante',
+        heroInstitution: 'Domaine Lettres et Langues Étrangères — Faculté des Lettres et Langues, Université Badji-Mokhtar Annaba',
+        heroDesc: 'Dans le cadre de l’<strong>Arrêté Ministériel 1275</strong> (Un diplôme – Une Startup), votre maîtrise de l’arabe, du français, de l’anglais, de l’italien, de la traduction et de la culture est un levier économique majeur. Rejoignez la cohorte <strong>Startup 2027</strong> !',
+        ctaPadlet: 'Espace Padlet Projets 1275',
+        ctaBank: 'Banque de Données d\'Idées UBMA',
+        ctaExplore: 'Explorer les Sujets 2027',
+        photoCaption: 'Faculté des Lettres et Langues — Domaine Lettres et Langues Étrangères',
+        sec1Title: 'Pourquoi choisir le dispositif « Arrêté 1275 » en 2027 ?',
+        sec1Subtitle: 'L’Arrêté Ministériel n° 1275 permet aux étudiants de Licence et de Master de remplacer le mémoire classique par un projet entrepreneurial innovant, accompagné par des enseignants et des experts.',
+        adv1Title: 'Double Valorisation',
+        adv1Desc: 'Obtenez votre diplôme universitaire (Licence ou Master) tout en créant votre propre entreprise ou brevet logiciel/éditorial.',
+        adv2Title: 'Équipe Pluridisciplinaire',
+        adv2Desc: 'Constituez une équipe de 2 à 6 étudiants (entre départements de langues ou en binôme avec l’informatique et la gestion).',
+        adv3Title: 'Accompagnement & Label',
+        adv3Desc: 'Encadrement dédié par les enseignantes de votre faculté, accès à l’incubateur UBMA et obtention du « Label Projet Innovant ».',
+        adv4Title: 'Financement & Marché',
+        adv4Desc: 'Accès privilégié aux fonds de financement (ASF, ANADE), espaces de coworking et exonérations fiscales pour jeunes startups.',
+        sec2Title: 'Idées de Startups pour les Lettres et Langues Étrangères',
+        sec2Subtitle: 'Filtrez par domaine d\'expertise et cliquez sur une idée pour préparer votre inscription.',
+        teamTitle: 'Les Enseignantes qui Vous Accompagnent',
+        teamDesc: 'Une équipe dédiée de la Faculté des Lettres et Langues vous guide dans la structuration scientifique, linguistique et entrepreneuriale de votre projet 1275.'
+      },
+      ar: {
+        dir: 'rtl',
+        navSubtitle: 'ميدان الآداب واللغات الأجنبية • جامعة باجي مختار عنابة',
+        heroBadge: 'جامعة باجي مختار عنابة • دفعة المؤسسات الناشئة 2027',
+        heroTitle: 'حوّل شغفك بـ <span class="text-[#006233]">الآداب</span> و<span class="gold-gradient-text">اللغات</span> إلى مؤسسة ناشئة مبتكرة',
+        heroInstitution: 'ميدان الآداب واللغات الأجنبية — كلية الآداب واللغات، جامعة باجي مختار عنابة',
+        heroDesc: 'في إطار <strong>القرار الوزاري 1275</strong> (شهادة جامعية – مؤسسة ناشئة)، يمثل إتقانك للغات العربية والفرنسية والإنجليزية والإيطالية والترجمة والثقافة رافعة اقتصادية حقيقية. انضم إلى دفعة <strong>Startup 2027</strong>!',
+        ctaPadlet: 'فضاء Padlet لمشاريع 1275',
+        ctaBank: 'بنك الأفكار الابتكارية UBMA',
+        ctaExplore: 'استكشف مواضيع 2027',
+        photoCaption: 'كلية الآداب واللغات — ميدان الآداب واللغات الأجنبية (عنابة)',
+        sec1Title: 'لماذا تختار آلية «القرار 1275» لموسم 2027؟',
+        sec1Subtitle: 'يتيح القرار الوزاري رقم 1275 لطلبة الليسانس والماستر تعويض مذكرة التخرج الكلاسيكية بمشروع مؤسسة ناشئة مبتكرة بمرافقة أساتذة وخبراء.',
+        adv1Title: 'تثمين مزدوج للشهادة',
+        adv1Desc: 'احصل على شهادتك الجامعية (ليسانس أو ماستر) مع تأسيس مؤسستك الخاصة أو تسجيل براءة ابتكار رقمية أو ثقافية.',
+        adv2Title: 'فريق متعدد التخصصات',
+        adv2Desc: 'شكّل فريقاً من 2 إلى 6 طلبة من أقسام اللغات أو بالشراكة مع طلبة الإعلام الآلي والعلوم الاقتصادية.',
+        adv3Title: 'مرافقة وعلامة مشروع مبتكر',
+        adv3Desc: 'تأطير مباشر من أستاذات الكلية، ومرافقة حاضنة أعمال جامعة عنابة للحصول على «علامة مشروع مبتكر».',
+        adv4Title: 'التمويل وولوج السوق',
+        adv4Desc: 'أولوية الاستفادة من آليات التمويل (ASF, ANADE)، وفضاءات العمل المشترك والإعفاءات الضريبية.',
+        sec2Title: 'أفكار مشاريع ناشئة في الآداب واللغات الأجنبية',
+        sec2Subtitle: 'اختر المجال المناسب وانقر على الفكرة لتحضير بطاقة مشروعك.',
+        teamTitle: 'الأستاذات المرافقات للطلبة',
+        teamDesc: 'فريق بيداغوجي متخصص من كلية الآداب واللغات يرافقكم في بناء مشاريعكم ضمن القرار 1275.'
+      },
+      en: {
+        dir: 'ltr',
+        navSubtitle: 'Letters & Foreign Languages Domain • UBMA Annaba',
+        heroBadge: 'Badji-Mokhtar Annaba University • Startup Cohort 2027',
+        heroTitle: 'Turn Your <span class="text-[#006233]">Literature</span> & <span class="gold-gradient-text">Languages</span> into an Innovative Startup',
+        heroInstitution: 'Letters and Foreign Languages Domain — Faculty of Letters and Languages, Badji-Mokhtar Annaba University',
+        heroDesc: 'Under <strong>Ministerial Decree 1275</strong> (One Degree – One Startup), your mastery of Arabic, French, English, Italian, translation, and culture is a powerful economic asset. Join the <strong>Startup 2027</strong> cohort!',
+        ctaPadlet: 'Padlet 1275 Projects Board',
+        ctaBank: 'UBMA Idea Data Bank',
+        ctaExplore: 'Explore 2027 Topics',
+        photoCaption: 'Faculty of Letters and Languages — Letters & Foreign Languages Domain',
+        sec1Title: 'Why Choose the "Decree 1275" Track in 2027?',
+        sec1Subtitle: 'Ministerial Decree No. 1275 empowers Bachelor and Master students to replace the traditional thesis with an innovative startup project mentored by faculty and industry experts.',
+        adv1Title: 'Dual Achievement',
+        adv1Desc: 'Earn your academic degree (Licence or Master) while launching your own company or educational/editorial IP.',
+        adv2Title: 'Multidisciplinary Team',
+        adv2Desc: 'Build a team of 2 to 6 students across language departments or partner with Computer Science and Business students.',
+        adv3Title: 'Mentorship & Label',
+        adv3Desc: 'Dedicated guidance from faculty mentors, UBMA incubator support, and eligibility for the "Innovative Project Label".',
+        adv4Title: 'Funding & Market Access',
+        adv4Desc: 'Priority access to national startup funding (ASF, ANADE), coworking spaces, and tax incentives.',
+        sec2Title: 'Innovative Startup Topics for Letters & Languages',
+        sec2Subtitle: 'Filter by area of expertise and select a topic to prepare your application.',
+        teamTitle: 'Faculty Mentors Supporting Your Journey',
+        teamDesc: 'A dedicated team from the Faculty of Letters and Languages guides you through the linguistic, scientific, and business development of your Decree 1275 project.'
+      },
+      it: {
+        dir: 'ltr',
+        navSubtitle: 'Dominio Lettere e Lingue Straniere • UBMA Annaba',
+        heroBadge: 'Università Badji-Mokhtar Annaba • Coorte Startup 2027',
+        heroTitle: 'Trasforma le tue <span class="text-[#006233]">Lettere</span> e <span class="gold-gradient-text">Lingue</span> in una Startup Innovativa',
+        heroInstitution: 'Dominio Lettere e Lingue Straniere — Facoltà di Lettere e Lingue, Università Badji-Mokhtar Annaba',
+        heroDesc: 'Nell’ambito del <strong>Decreto Ministeriale 1275</strong> (Una Laurea – Una Startup), la tua padronanza di arabo, francese, inglese, italiano, traduzione e cultura è una risorsa economica strategica. Unisciti a <strong>Startup 2027</strong>!',
+        ctaPadlet: 'Bacheca Padlet Progetti 1275',
+        ctaBank: 'Banca Dati delle Idee UBMA',
+        ctaExplore: 'Esplora i Temi 2027',
+        photoCaption: 'Facoltà di Lettere e Lingue — Dominio Lettere e Lingue Straniere',
+        sec1Title: 'Perché scegliere il percorso «Decreto 1275» nel 2027?',
+        sec1Subtitle: 'Il Decreto Ministeriale n. 1275 consente agli studenti di Laurea Triennale e Magistrale di sostituire la tesi tradizionale con un progetto imprenditoriale innovativo.',
+        adv1Title: 'Doppia Valorizzazione',
+        adv1Desc: 'Consegui la tua laurea creando allo stesso tempo la tua impresa o un prodotto editoriale/digitale innovativo.',
+        adv2Title: 'Team Multidisciplinare',
+        adv2Desc: 'Forma un gruppo da 2 a 6 studenti tra i dipartimenti linguistici o in sinergia con informatica ed economia.',
+        adv3Title: 'Tutoraggio & Label',
+        adv3Desc: 'Supporto dedicato dalle docenti della facoltà, accesso all’incubatore UBMA e ottenimento del «Label Progetto Innovativo».',
+        adv4Title: 'Finanziamenti & Mercato',
+        adv4Desc: 'Accesso agevolato ai fondi per startup (ASF, ANADE), spazi di coworking e incentivi fiscali.',
+        sec2Title: 'Idee Startup per Lettere e Lingue Straniere',
+        sec2Subtitle: 'Filtra per ambito e seleziona un’idea per preparare la tua candidatura.',
+        teamTitle: 'Le Docenti che Ti Accompagnano',
+        teamDesc: 'Un team dedicato della Facoltà di Lettere e Lingue ti guida nella strutturazione accademica e imprenditoriale del tuo progetto 1275.'
+      }
+    };
+
+    function setLanguage(lang) {
+      const t = translations[lang];
+      document.documentElement.lang = lang;
+      document.documentElement.dir = t.dir;
+
+      document.getElementById('nav-subtitle').textContent = t.navSubtitle;
+      document.getElementById('hero-badge').textContent = t.heroBadge;
+      document.getElementById('hero-title').innerHTML = t.heroTitle;
+      document.getElementById('hero-institution').textContent = t.heroInstitution;
+      document.getElementById('hero-desc').innerHTML = t.heroDesc;
+      document.getElementById('cta-padlet').textContent = t.ctaPadlet;
+      document.getElementById('cta-bank').textContent = t.ctaBank;
+      document.getElementById('cta-explore').textContent = t.ctaExplore;
+      document.getElementById('photo-caption').textContent = t.photoCaption;
+      document.getElementById('sec1-title').textContent = t.sec1Title;
+      document.getElementById('sec1-subtitle').textContent = t.sec1Subtitle;
+      document.getElementById('adv1-title').textContent = t.adv1Title;
+      document.getElementById('adv1-desc').textContent = t.adv1Desc;
+      document.getElementById('adv2-title').textContent = t.adv2Title;
+      document.getElementById('adv2-desc').textContent = t.adv2Desc;
+      document.getElementById('adv3-title').textContent = t.adv3Title;
+      document.getElementById('adv3-desc').textContent = t.adv3Desc;
+      document.getElementById('adv4-title').textContent = t.adv4Title;
+      document.getElementById('adv4-desc').textContent = t.adv4Desc;
+      document.getElementById('sec2-title').textContent = t.sec2Title;
+      document.getElementById('sec2-subtitle').textContent = t.sec2Subtitle;
+      document.getElementById('team-title').textContent = t.teamTitle;
+      document.getElementById('team-desc').textContent = t.teamDesc;
+
+      // Mise à jour visuelle des boutons de langue
+      document.querySelectorAll('.lang-btn').forEach(btn => {
+        btn.classList.remove('bg-[#006233]', 'text-white', 'shadow');
+        btn.classList.add('text-emerald-900', 'hover:bg-emerald-100');
+      });
+      const activeBtn = document.getElementById('btn-' + lang);
+      activeBtn.classList.add('bg-[#006233]', 'text-white', 'shadow');
+      activeBtn.classList.remove('text-emerald-900', 'hover:bg-emerald-100');
+    }
+
+    function filterIdeas(category) {
+      document.querySelectorAll('.filter-btn').forEach(btn => {
+        btn.classList.remove('bg-[#006233]', 'text-white');
+        btn.classList.add('bg-white', 'text-emerald-900');
+      });
+      event.target.classList.remove('bg-white', 'text-emerald-900');
+      event.target.classList.add('bg-[#006233]', 'text-white');
+
+      document.querySelectorAll('.idea-card').forEach(card => {
+        if (category === 'all' || card.dataset.category === category) {
+          card.style.display = 'flex';
+        } else {
+          card.style.display = 'none';
+        }
+      });
+    }
+
+    function selectTopic(title) {
+      document.getElementById('project-title').value = title;
+      document.getElementById('inscription').scrollIntoView({ behavior: 'smooth' });
+      document.getElementById('student-name').focus();
+    }
+
+    function generatePitch(e) {
+      e.preventDefault();
+      const name = document.getElementById('student-name').value.trim();
+      const dept = document.getElementById('student-dept').value;
+      const title = document.getElementById('project-title').value.trim();
+      const pitch = document.getElementById('project-pitch').value.trim();
+
+      const formatted = 
+`🇩🇿 PROJET STARTUP 2027 — ARRÊTÉ MINISTÉRIEL 1275
+🏛️ Faculté des Lettres et Langues — UBMA Annaba (Domaine Lettres et Langues Étrangères)
+👤 Chef d'équipe : ${name} (${dept})
+🚀 Projet : ${title}
+💡 Résumé : ${pitch}
+📩 Contact coordination : khadidja.belfarhi@univ-annaba.dz`;
+
+      document.getElementById('pitch-result').textContent = formatted;
+      document.getElementById('pitch-output-box').classList.remove('hidden');
+    }
+
+    function copyPitch() {
+      const text = document.getElementById('pitch-result').textContent;
+      navigator.clipboard.writeText(text).then(() => {
+        const btn = document.getElementById('copy-btn');
+        btn.textContent = 'Copié ! ✓';
+        setTimeout(() => btn.textContent = 'Copier le texte', 2500);
+      });
+    }
+  </script>
+</body>
+</html>
